@@ -1,10 +1,10 @@
 /* 피쿠리 AI 전담팀 · 오프라인 앱 셸 캐시 */
-var CACHE = 'pikuri-team-v2';
+var CACHE = 'pikuri-team-v3';
 var ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=2',
+  './app.js?v=2',
   './manifest.json',
   './hero-art.jpg',
   './icon-192.png',
