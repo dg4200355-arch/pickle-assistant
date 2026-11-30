@@ -837,7 +837,12 @@ footer.office-foot .dot{margin:0 4px;color:#C6D3CB}
 .dsk .note{position:absolute;border-radius:1px;box-shadow:0 1px 1px rgba(60,40,20,.14)}
 .dsk .note.n1{left:5%;top:40%;width:12%;height:12%;background:#FFEDAF;transform:rotate(-8deg)}
 .dsk .note.n2{left:18%;top:44%;width:11%;height:11%;background:#CFECD9;transform:rotate(7deg)}
-.dsk .mug{position:absolute;right:7%;top:38%;width:8%;height:12%;border-radius:1px 1px 2px 2px;background:#fff;box-shadow:inset 0 0 0 1px #DEEBE4}
+.dsk .mug{position:absolute;right:3%;top:38%;width:8%;height:12%;border-radius:1px 1px 2px 2px;background:#fff;box-shadow:inset 0 0 0 1px #DEEBE4}
+.dsk .books{
+  position:absolute;right:13%;top:43%;width:12%;height:12%;border-radius:1px;
+  background:linear-gradient(#C9906E 0 32%,#8FB8D8 32% 66%,#A9CE9A 66% 100%);
+  box-shadow:0 1px 1px rgba(60,40,20,.16);
+}
 .dsk .plate{
   position:absolute;right:10%;top:56%;padding:0 3px;border-radius:2px;line-height:1.5;
   font-size:7px;font-weight:900;color:#fff;background:linear-gradient(150deg,#4CC98A,#2E9E62);

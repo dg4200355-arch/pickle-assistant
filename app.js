@@ -1109,6 +1109,7 @@
       '<span class="front"></span>' +
       '<span class="mon"><i></i>' + (lead ? '<i></i>' : '') + '</span>' +
       '<span class="note n1"></span><span class="note n2"></span>' +
+      '<span class="books"></span>' +
       '<span class="mug"></span>' +
       (lead ? '<span class="plate">ㅍ</span>' : '') +
       '</div>';
