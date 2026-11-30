@@ -334,9 +334,10 @@ button{font-family:var(--font)}
 .office{
   flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
   padding:14px 13px calc(18px + var(--safe-b));
-  display:grid;grid-template-columns:1fr;gap:12px;align-content:start;
+  display:flex;flex-direction:column;gap:12px;
   overscroll-behavior:contain;
 }
+.office > *{flex:0 0 auto}
 .office::-webkit-scrollbar{width:0}
 
 .hero{
