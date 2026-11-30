@@ -524,8 +524,10 @@
     if (!member) return Promise.resolve(false);
     state.typing = [member];
     renderChat();
+    stageThink(member.id);
     return askMember(member, userText, prior, opts).then(function (out) {
       state.typing = [];
+      stageSay(member.id, out.text);
       pushMessage({
         who: 'member', memberId: member.id, name: member.name, emoji: member.emoji,
         role: member.role, lead: !!member.lead, demo: out.demo, text: out.text, ts: Date.now()
@@ -535,6 +537,9 @@
       return true;
     }).catch(function (err) {
       state.typing = [];
+      var c = stageChar(member.id);
+      if (c && c.el) c.el.classList.remove('thinking');
+      stageBubble(member.id, '연결이 잠깐 끊겼어요', 2600);
       pushMessage({
         who: 'system', err: true,
         text: '⚠️ ' + member.name + ' 답변 실패: ' + (err && err.message ? err.message : '알 수 없는 오류') +
@@ -586,15 +591,20 @@
 
     var job;
     if (meeting) {
+      var attendees = state.members.filter(function (m) { return m.active; }).map(function (m) { return m.id; });
+      stageMeetingOn(attendees);
       job = runMeeting(text);
     } else if (targets.length) {
+      stageCall(targets.map(function (m) { return m.id; }));
       var chain = Promise.resolve(true);
       targets.forEach(function (m) {
         chain = chain.then(function () { return speak(m, text, null, {}); });
       });
       job = chain;
     } else {
-      job = speak(getLead(), text, null, {});
+      var lead = getLead();
+      if (lead) stageCall([lead.id]);
+      job = speak(lead, text, null, {});
     }
 
     return job.catch(function (err) {
@@ -606,6 +616,7 @@
       updateComposerState(true);
       renderMentions();
       renderChat();
+      stageStandDown();
     });
   }
 
@@ -735,6 +746,7 @@
     renderMembersSheet();
     renderMentions();
     renderRoom();
+    stageBuild();
   }
 
   function removeMember(id) {
@@ -754,6 +766,7 @@
     renderMembersSheet();
     renderMentions();
     renderRoom();
+    stageBuild();
   }
 
   /* ── 회의록 ─────────────────────────────── */
@@ -1015,6 +1028,305 @@
     syncCount();
   }
 
+  /* ── 🏢 가상 사무실 스테이지 ───────────────── */
+  var STG = {
+    chars: [],
+    meeting: false,
+    reduced: false,
+    tick: null,
+    clock: null
+  };
+
+  var STG_SHIRT = ['#F2C14E', '#5B9BE8', '#A98BE0', '#EF8A7A', '#6EC6B4', '#E39AC8', '#93C26A', '#E9A65B', '#7FA8E0', '#C9A3E8'];
+  var STG_SKIN = ['#FFDCC2', '#F6C7A1', '#FFE6D2', '#EDB78E'];
+  var STG_HAIR = ['#3B2E28', '#4A3A2C', '#2F2A3A', '#5B4636'];
+
+  /* 평상시 캐릭터들이 잠깐 들르는 자리 (스테이지 대비 %) */
+  var STG_SPOTS = [
+    { x: 84, y: 79, act: '커피 내리는 중' },
+    { x: 62, y: 70, act: '회의 자리 정리 중' },
+    { x: 12, y: 82, act: '기지개 켜는 중' },
+    { x: 45, y: 93, act: '사무실 산책 중' },
+    { x: 6, y: 74, act: '화분에 물 주는 중' }
+  ];
+
+  function stageColor(m, i) {
+    if (m.lead) return '#3FBF7F';
+    if (m.id === 'planner') return '#F2C14E';
+    if (m.id === 'editor') return '#5B9BE8';
+    if (m.id === 'reader') return '#A98BE0';
+    return STG_SHIRT[i % STG_SHIRT.length];
+  }
+
+  /* 귀여운 2D 캐릭터 (SVG) — 발끝이 원점(0,0), 44x62 */
+  function stageSprite(m, shirt, idx) {
+    var lead = !!m.lead;
+    var skin = lead ? '#4CC98A' : STG_SKIN[idx % STG_SKIN.length];
+    var hair = lead ? '#2E9E62' : STG_HAIR[idx % STG_HAIR.length];
+    var eye = '#2A2A2A';
+    var s = '<svg viewBox="0 0 44 62" aria-hidden="true">';
+    s += '<ellipse cx="22" cy="57.6" rx="9.4" ry="2.3" fill="rgba(30,60,42,.16)"/>';
+    s += '<rect x="15.3" y="44.6" width="4.7" height="10.8" rx="2.35" fill="#3D4A43"/>';
+    s += '<rect x="24" y="44.6" width="4.7" height="10.8" rx="2.35" fill="#3D4A43"/>';
+    s += '<ellipse cx="17.6" cy="55.7" rx="3.4" ry="2" fill="#26332C"/>';
+    s += '<ellipse cx="26.4" cy="55.7" rx="3.4" ry="2" fill="#26332C"/>';
+    s += '<rect x="11.4" y="27.4" width="21.2" height="19.6" rx="9.2" fill="' + shirt + '"/>';
+    s += '<rect class="arm arm-l" x="7.4" y="29.4" width="4.9" height="13" rx="2.45" fill="' + shirt + '"/>';
+    s += '<rect class="arm arm-r" x="31.7" y="29.4" width="4.9" height="13" rx="2.45" fill="' + shirt + '"/>';
+    s += '<path d="M17.8 27.9h8.4l-1.5 2.5h-5.4z" fill="rgba(255,255,255,.38)"/>';
+    if (lead) {
+      s += '<text x="22" y="42" text-anchor="middle" font-size="12.5" font-weight="900" fill="#FFFFFF" opacity=".96">ㅍ</text>';
+    } else {
+      s += '<text x="22" y="42.4" text-anchor="middle" font-size="9.6">' + esc(m.emoji || '🙂') + '</text>';
+    }
+    s += '<circle cx="22" cy="18.3" r="12.1" fill="' + skin + '"/>';
+    if (lead) {
+      s += '<path d="M14.9 7.2 17.3 3.4 22 6.5 26.7 3.4 29.1 7.2z" fill="#F7C948" stroke="#E2AC34" stroke-width=".5" stroke-linejoin="round"/>';
+    } else {
+      s += '<path d="M9.9 18.7a12.1 12.1 0 0 1 24.2 0q-2.4-7.5-12.1-7.5T9.9 18.7z" fill="' + hair + '"/>';
+      if (idx % 3 === 1) s += '<circle cx="22" cy="5.2" r="3.1" fill="' + hair + '"/>';
+      if (idx % 3 === 2) s += '<path d="M9.7 17.4q3.6 2.6 7.2 1.4" stroke="' + hair + '" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
+      if (m.id === 'reader') s += '<path d="M28.4 8.2q4.6 2.4 4.4 7.4" stroke="' + hair + '" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
+    }
+    if (m.id === 'reader') {
+      s += '<g fill="none" stroke="#2A2A2A" stroke-width="1.05"><circle cx="17.5" cy="19.5" r="4.3"/><circle cx="26.5" cy="19.5" r="4.3"/><path d="M21.8 19.5h.4"/></g>';
+    }
+    s += '<ellipse cx="17.4" cy="19.4" rx="1.45" ry="1.85" fill="' + eye + '"/>';
+    s += '<ellipse cx="26.6" cy="19.4" rx="1.45" ry="1.85" fill="' + eye + '"/>';
+    s += '<circle cx="17.9" cy="18.7" r=".5" fill="#fff"/><circle cx="27.1" cy="18.7" r=".5" fill="#fff"/>';
+    s += '<ellipse cx="13.5" cy="22.6" rx="2" ry="1.25" fill="#F5938A" opacity=".42"/>';
+    s += '<ellipse cx="30.5" cy="22.6" rx="2" ry="1.25" fill="#F5938A" opacity=".42"/>';
+    s += '<path d="M19.9 23.6q2.1 1.7 4.2 0" stroke="' + eye + '" stroke-width="1.05" fill="none" stroke-linecap="round"/>';
+    s += '</svg>';
+    return s;
+  }
+
+  function stageDeskHTML(m, i, left, width) {
+    var lead = !!m.lead;
+    return '<div class="dsk' + (lead ? ' lead' : '') + '" style="left:' + left.toFixed(2) + '%;width:' + width.toFixed(2) + '%;z-index:' + (468 + i) + '">' +
+      '<span class="chair"></span>' +
+      '<span class="top"></span>' +
+      '<span class="front"></span>' +
+      '<span class="mon"><i></i>' + (lead ? '<i></i>' : '') + '</span>' +
+      '<span class="note n1"></span><span class="note n2"></span>' +
+      '<span class="mug"></span>' +
+      (lead ? '<span class="plate">ㅍ</span>' : '') +
+      '</div>';
+  }
+
+  function stageBuild() {
+    var desksEl = $('#stDesks'), charsEl = $('#stChars');
+    if (!desksEl || !charsEl) return;
+    var list = state.members.length ? state.members : [];
+    var n = Math.max(1, list.length);
+    var slot = 94 / n;
+    var deskHTML = '', charHTML = '';
+    STG.chars = [];
+    list.forEach(function (m, i) {
+      var cx = 3 + slot * (i + 0.5);
+      var w = Math.min(slot * 0.9, 26);
+      var shirt = stageColor(m, i);
+      deskHTML += stageDeskHTML(m, i, cx - w / 2, w);
+      var homeY = 57.6;
+      charHTML += '<button class="char' + (m.active ? '' : ' off') + '" type="button" data-id="' + esc(m.id) + '"' +
+        ' style="left:' + cx.toFixed(2) + '%;top:' + homeY + '%;z-index:' + Math.round(homeY * 10) + '"' +
+        ' aria-label="' + esc(m.name) + ' 부르기">' +
+          '<span class="halo" aria-hidden="true"></span>' +
+          '<span class="bubble" aria-hidden="true"></span>' +
+          '<span class="spr" aria-hidden="true"><span class="spr-in">' + stageSprite(m, shirt, i) + '</span></span>' +
+          '<span class="nm">' + esc(m.name) + '</span>' +
+        '</button>';
+      STG.chars.push({
+        id: m.id,
+        name: m.name,
+        el: null,
+        home: { x: cx, y: homeY },
+        x: cx, y: homeY,
+        busy: false,
+        act: '자리에서 작업 중',
+        nextAt: Date.now() + 2200 + Math.random() * 6500
+      });
+    });
+    desksEl.innerHTML = deskHTML;
+    charsEl.innerHTML = charHTML;
+    STG.chars.forEach(function (c) {
+      c.el = charsEl.querySelector('.char[data-id="' + c.id + '"]');
+      if (c.el) c.el.addEventListener('click', function () { stageTap(c.id); });
+    });
+    STG.meeting = false;
+    stageSub('');
+    stageTimeScene();
+  }
+
+  function stageChar(id) {
+    for (var i = 0; i < STG.chars.length; i++) if (STG.chars[i].id === id) return STG.chars[i];
+    return null;
+  }
+
+  function stageMove(c, x, y, ms) {
+    c.x = x; c.y = y;
+    if (c.el) {
+      c.el.style.transitionDuration = (ms || 1500) + 'ms';
+      c.el.style.left = x + '%';
+      c.el.style.top = y + '%';
+      c.el.style.zIndex = String(Math.round(y * 10));
+    }
+    clearTimeout(c.walkT);
+    if (c.el) c.el.classList.add('walking');
+    c.walkT = setTimeout(function () {
+      if (c.el) c.el.classList.remove('walking');
+    }, (ms || 1500) + 60);
+  }
+
+  function stageBubble(id, text, ttl) {
+    var c = stageChar(id);
+    if (!c || !c.el) return;
+    var b = c.el.querySelector('.bubble');
+    if (!b) return;
+    b.textContent = text;
+    b.classList.add('show');
+    clearTimeout(c.bubT);
+    if (ttl) c.bubT = setTimeout(function () { b.classList.remove('show'); }, ttl);
+  }
+
+  function stageThink(id) {
+    var c = stageChar(id);
+    if (!c) return;
+    if (c.el) c.el.classList.add('thinking');
+    c.act = '생각 중…';
+    stageBubble(id, c.name + ' 생각 중…', 0);
+  }
+
+  function stageSay(id, text) {
+    var c = stageChar(id);
+    if (!c) return;
+    if (c.el) { c.el.classList.remove('thinking'); c.el.classList.add('talking'); }
+    c.act = '답하는 중';
+    var t = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    if (t.length > 30) t = t.slice(0, 30) + '…';
+    stageBubble(id, t || '네, 맡았어요!', 3400);
+    clearTimeout(c.talkT);
+    c.talkT = setTimeout(function () { if (c.el) c.el.classList.remove('talking'); }, 2800);
+  }
+
+  function stageSub(txt) {
+    var el = $('#stageSub');
+    if (!el) return;
+    if (txt) { el.textContent = txt; return; }
+    var total = state.members.length;
+    var inRoom = state.members.filter(function (m) { return m.active; }).length;
+    el.textContent = STG.meeting
+      ? '회의 중 · ' + inRoom + '명'
+      : total + '명 근무 중' + (inRoom < total ? ' · 회의 ' + inRoom + '명' : '');
+  }
+
+  function stageMeetingOn(ids) {
+    var list = STG.chars.filter(function (c) { return ids.indexOf(c.id) !== -1; });
+    if (!list.length) return;
+    STG.meeting = true;
+    var n = list.length;
+    list.forEach(function (c, i) {
+      var a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      c.busy = true;
+      if (c.el) { c.el.classList.add('meeting'); c.el.classList.remove('called'); }
+      c.act = '회의 중';
+      stageMove(c, 40 + 26 * Math.cos(a), 77 + 11.5 * Math.sin(a), 1250 + i * 130);
+    });
+    stageSub('회의 중 · ' + n + '명');
+  }
+
+  function stageCall(ids) {
+    ids.forEach(function (id) {
+      var c = stageChar(id);
+      if (!c) return;
+      c.busy = true;
+      c.act = '불려 나옴';
+      if (c.el) c.el.classList.add('called');
+      stageMove(c, c.home.x, Math.min(92, c.home.y + 8.5), 700);
+    });
+  }
+
+  function stageStandDown() {
+    STG.meeting = false;
+    STG.chars.forEach(function (c) {
+      if (c.el) c.el.classList.remove('meeting', 'called', 'thinking', 'talking');
+      c.busy = false;
+      c.act = '자리에서 작업 중';
+      c.nextAt = Date.now() + 3000 + Math.random() * 6000;
+      stageMove(c, c.home.x, c.home.y, 1300);
+    });
+    stageSub('');
+  }
+
+  function stageTick() {
+    if (!STG.chars.length || STG.meeting) return;
+    var now = Date.now();
+    STG.chars.forEach(function (c) {
+      if (c.busy || now < c.nextAt) return;
+      if (STG.reduced) { c.nextAt = now + 9000; return; }
+      c.busy = true;
+      var target, act;
+      if (Math.random() < 0.4) {
+        target = c.home; act = '자리에서 작업 중';
+      } else {
+        var s = STG_SPOTS[Math.floor(Math.random() * STG_SPOTS.length)];
+        target = { x: s.x + (Math.random() * 4 - 2), y: s.y + (Math.random() * 3 - 1.5) };
+        act = s.act;
+      }
+      c.act = act;
+      stageMove(c, target.x, target.y, 1500 + Math.random() * 700);
+      var wait = 5200 + Math.random() * 6000;
+      c.nextAt = now + wait;
+      setTimeout(function () { c.busy = false; }, wait);
+    });
+  }
+
+  function stageTap(id) {
+    var c = stageChar(id), m = getMember(id);
+    if (!c || !m) return;
+    var status = STG.meeting ? '회의 중' : (c.act || '자리에서 작업 중');
+    stageBubble(id, (m.role || '팀원') + ' · ' + status, 2800);
+    if (state.busy) { toast('팀원이 답하는 중이에요 · 잠시 후 불러 주세요'); return; }
+    addMention('@' + m.mention);
+  }
+
+  function stageTimeScene() {
+    var win = $('#stWindow');
+    var d = new Date();
+    if (win) {
+      var day = d.getHours() >= 6 && d.getHours() < 18;
+      win.classList.toggle('day', day);
+      win.classList.toggle('night', !day);
+    }
+    var hh = $('#stClock .hh'), mh = $('#stClock .mh');
+    if (hh) hh.style.transform = 'translateX(-50%) rotate(' + ((d.getHours() % 12) * 30 + d.getMinutes() * 0.5) + 'deg)';
+    if (mh) mh.style.transform = 'translateX(-50%) rotate(' + (d.getMinutes() * 6) + 'deg)';
+  }
+
+  function stageSetOpen(open) {
+    var wrap = $('#stageWrap');
+    if (!wrap) return;
+    wrap.classList.toggle('collapsed', !open);
+    var head = $('#btnStageToggle');
+    if (head) head.setAttribute('aria-expanded', String(open));
+    writeText('pikuri.office.stage.collapsed.v1', open ? '' : '1');
+  }
+
+  function initStage() {
+    if (!$('#stageWrap')) return;
+    STG.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    stageSetOpen(readText('pikuri.office.stage.collapsed.v1') !== '1');
+    var head = $('#btnStageToggle');
+    if (head) head.addEventListener('click', function () {
+      stageSetOpen($('#stageWrap').classList.contains('collapsed'));
+    });
+    stageBuild();
+    if (STG.tick) clearInterval(STG.tick);
+    STG.tick = setInterval(stageTick, 1000);
+    if (STG.clock) clearInterval(STG.clock);
+    STG.clock = setInterval(stageTimeScene, 60000);
+  }
+
   /* ── 화면 전환 ──────────────────────────── */
   function switchView(view) {
     $$('.tabbtn').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.view === view)); });
@@ -1144,6 +1456,7 @@
     loadSettings();
     bind();
     initOffice();
+    initStage();
     initInstall();
     renderTop();
     renderMentions();

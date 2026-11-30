@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="피쿠리팀">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="color-scheme" content="light">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <div class="app">
@@ -54,6 +54,71 @@
         <button class="icon-btn" id="btnMore" type="button" aria-label="더보기" title="더보기">⋯</button>
       </div>
     </div>
+
+    <!-- ── 🏢 사무실 (2D 스테이지) ─────────── -->
+    <section class="stage-wrap" id="stageWrap" aria-label="피쿠리 AI 전담팀 사무실">
+      <button class="stage-head" type="button" id="btnStageToggle" aria-expanded="true" aria-controls="stageBody">
+        <span class="live" aria-hidden="true"></span>
+        <span class="t">🏢 피쿠리 AI 전담팀 사무실</span>
+        <span class="sub" id="stageSub">팀원 4명 근무 중</span>
+        <span class="caret" aria-hidden="true">▲</span>
+      </button>
+      <div class="stage-body" id="stageBody">
+        <div class="stage" id="stage">
+          <div class="st-wall" aria-hidden="true"></div>
+
+          <div class="st-window night" id="stWindow" aria-hidden="true">
+            <div class="sky"></div>
+            <div class="stars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="orb"></div>
+            <svg class="city" viewBox="0 0 120 46" preserveAspectRatio="none">
+              <rect x="0" y="26" width="15" height="20"></rect>
+              <rect x="17" y="15" width="12" height="31"></rect>
+              <rect x="31" y="30" width="9" height="16"></rect>
+              <rect x="42" y="9" width="14" height="37"></rect>
+              <rect x="58" y="21" width="11" height="25"></rect>
+              <rect x="71" y="13" width="15" height="33"></rect>
+              <rect x="88" y="27" width="9" height="19"></rect>
+              <rect x="99" y="18" width="21" height="28"></rect>
+              <g class="lit">
+                <rect x="45" y="13" width="2.2" height="2.2"></rect>
+                <rect x="49" y="18" width="2.2" height="2.2"></rect>
+                <rect x="45" y="23" width="2.2" height="2.2"></rect>
+                <rect x="74" y="17" width="2.2" height="2.2"></rect>
+                <rect x="79" y="22" width="2.2" height="2.2"></rect>
+                <rect x="74" y="28" width="2.2" height="2.2"></rect>
+                <rect x="103" y="23" width="2.2" height="2.2"></rect>
+                <rect x="109" y="30" width="2.2" height="2.2"></rect>
+                <rect x="20" y="20" width="2.2" height="2.2"></rect>
+                <rect x="20" y="27" width="2.2" height="2.2"></rect>
+              </g>
+            </svg>
+            <span class="bar-v"></span><span class="bar-h"></span><span class="sill"></span>
+          </div>
+
+          <div class="st-clock" id="stClock" aria-hidden="true"><i class="hh"></i><i class="mh"></i><b></b></div>
+          <div class="st-sign" aria-hidden="true">피쿠리 AI 전담팀</div>
+
+          <div class="st-floor" aria-hidden="true"></div>
+          <div class="st-rug" aria-hidden="true"></div>
+
+          <svg class="st-plant" viewBox="0 0 40 64" aria-hidden="true">
+            <path d="M20 41C11 39 6.6 31.6 7.6 23.6 15.8 24.6 19.8 31 20 41z" fill="#4FA878"></path>
+            <path d="M20 41c9-3 13.4-11 11.6-19.2C23.6 23.4 20.2 30.8 20 41z" fill="#63BE8C"></path>
+            <path d="M20 43c-1.6-11 .4-19.4.8-26.4 3 6.4 4 16.4-.8 26.4z" fill="#3F9268"></path>
+            <path d="M12.6 44h14.8l-1.8 15.4A3.2 3.2 0 0 1 22.4 62h-4.8a3.2 3.2 0 0 1-3.2-2.6z" fill="#D9A87A"></path>
+            <path d="M11.8 42h16.4v3.6H11.8z" rx="1" fill="#C99568"></path>
+          </svg>
+
+          <div class="st-meet" aria-hidden="true"><span class="mt"></span><i class="p1"></i><i class="p2"></i><i class="cup"></i></div>
+          <div class="st-coffee" aria-hidden="true"><span class="cf-top"></span><span class="cf-body"></span><span class="cf-mach"></span><span class="cf-cup"></span></div>
+
+          <div class="st-desks" id="stDesks" aria-hidden="true"></div>
+          <div class="st-chars" id="stChars"></div>
+        </div>
+        <p class="stage-hint">캐릭터를 누르면 그 팀원이 대화창에 불려와요 · <b>@전체회의</b>를 보내면 회의 테이블로 모여요</p>
+      </div>
+    </section>
 
     <div class="chat" id="chat" role="log" aria-live="polite" aria-label="팀 대화"></div>
 
@@ -413,6 +478,6 @@
   <span class="tick" aria-hidden="true">✓</span><span id="toastMsg">저장했어요</span>
 </div>
 
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
