@@ -360,6 +360,94 @@
   }
   .ok i{width:5px;height:5px;border-radius:50%;background:#2E9E62;display:inline-block}
 
+  /* AI hub */
+  .card--ai{
+    background:linear-gradient(158deg,#FFFFFF 0%,#F8FDFA 58%,#ECF8F1 100%);
+    border-color:#DCEFE4;
+  }
+  .card--ai .ico{
+    background:linear-gradient(150deg,#63CE8E,#2E9E62);color:#fff;
+    box-shadow:0 4px 12px rgba(46,158,98,.26);
+  }
+  .ai-body{display:block;background:transparent;border:0;border-radius:0;padding:0}
+  .ai-body:hover{background:transparent}
+  .ai-lede{
+    margin:0 0 11px;font-size:12.5px;color:var(--muted);line-height:1.55;
+  }
+  .ai-lede b{color:var(--green);font-weight:800}
+  .ai-input{
+    display:block;width:100%;min-height:76px;max-height:200px;resize:vertical;
+    font-family:var(--font);font-size:13.5px;line-height:1.58;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:15px;
+    padding:12px 13px;outline:none;
+    box-shadow:inset 0 1px 2px rgba(23,74,48,.03);
+    transition:border-color .18s,box-shadow .18s;
+  }
+  .ai-input::placeholder{color:#9DADA4;font-weight:500}
+  .ai-input:focus{border-color:#9BDCB6;box-shadow:0 0 0 4px rgba(46,158,98,.10)}
+  .ai-prompts{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}
+  .pf{
+    border:1px solid #DDF1E4;background:#fff;color:#2C7A51;
+    font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+    padding:6px 10px;border-radius:999px;cursor:pointer;
+    box-shadow:var(--shadow-sm);
+    transition:background .16s,border-color .16s,transform .12s;
+  }
+  .pf:hover{background:var(--mint-soft);border-color:#C2E9D2}
+  .pf:active{transform:scale(.97)}
+  .pf:focus-visible{outline:none;border-color:#9BDCB6;box-shadow:0 0 0 3px rgba(46,158,98,.14)}
+  .ai-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .ai-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-family:var(--font);font-size:12.5px;font-weight:800;letter-spacing:-.02em;
+    color:#fff;border:1px solid transparent;border-radius:14px;
+    padding:10px 4px 9px;cursor:pointer;
+    box-shadow:0 6px 16px rgba(23,74,48,.15);
+    transition:transform .13s,box-shadow .18s,filter .18s;
+  }
+  .ai-btn small{font-size:10px;font-weight:700;letter-spacing:0;opacity:.85}
+  .ai-btn:hover{filter:brightness(1.05)}
+  .ai-btn:active{transform:scale(.97)}
+  .ai-btn:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(46,158,98,.22)}
+  .ai-btn.gemini{background:linear-gradient(155deg,#5C8DEF,#3B66D0)}
+  .ai-btn.claude{background:linear-gradient(155deg,#E0895C,#BF6337)}
+  .ai-btn.gpt{background:linear-gradient(155deg,#2FA36E,#17794F)}
+  .ai-copy{
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    width:100%;margin-top:7px;
+    font-family:var(--font);font-size:12px;font-weight:800;color:var(--green);
+    background:var(--mint-soft);border:1px solid #D6EEDF;border-radius:12px;
+    padding:9px;cursor:pointer;
+    transition:background .16s,border-color .16s,transform .12s;
+  }
+  .ai-copy:hover{background:#E5F6EC;border-color:#C0E7D0}
+  .ai-copy:active{transform:scale(.99)}
+  .ai-hint{
+    display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+    margin:8px 0 0;font-size:11px;font-weight:600;color:var(--muted-2);line-height:1.5;
+  }
+  .ai-hint .sep{color:#CBD9D1}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+    z-index:90;max-width:calc(100vw - 30px);
+    display:flex;align-items:center;gap:8px;
+    transform:translate(-50%,14px);
+    background:rgba(22,54,38,.96);color:#fff;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.45;
+    padding:11px 16px;border-radius:999px;
+    box-shadow:0 14px 32px rgba(14,42,28,.30);
+    opacity:0;pointer-events:none;
+    transition:opacity .22s ease,transform .26s cubic-bezier(.34,1.3,.64,1);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast .tick{
+    flex:0 0 auto;width:17px;height:17px;border-radius:50%;
+    background:#5BD593;color:#0E3A25;display:grid;place-items:center;
+    font-size:10px;font-weight:900;
+  }
+
   /* Empty & footer */
   .empty{
     background:#fff;border:1px dashed #D9E6DE;border-radius:var(--radius);
@@ -401,9 +489,11 @@
     .controls{margin:16px -24px 14px;padding:12px 24px 14px}
     main{
       grid-template-columns:1.02fr .98fr;
-      grid-template-areas:"blog sched" "connect sched";
+      grid-template-areas:"ai ai" "blog sched" "connect sched";
       align-items:start;gap:16px;
     }
+    .card--ai{grid-area:ai}
+    .card--ai .ai-btns{grid-template-columns:repeat(3,1fr);gap:10px}
     .card--blog{grid-area:blog}
     .card--sched{grid-area:sched}
     .card--acct{grid-area:connect}
@@ -444,7 +534,8 @@
   <!-- 필터 탭 & 검색 -->
   <div class="controls">
     <nav class="tabs" id="tabs" aria-label="항목 필터">
-      <button class="tab" type="button" data-filter="all" aria-selected="true" role="tab">전체 <span class="num">13</span></button>
+      <button class="tab" type="button" data-filter="all" aria-selected="true" role="tab">전체 <span class="num">14</span></button>
+      <button class="tab" type="button" data-filter="ai" aria-selected="false" role="tab">AI 허브 <span class="num">1</span></button>
       <button class="tab" type="button" data-filter="blog" aria-selected="false" role="tab">블로그 <span class="num">2</span></button>
       <button class="tab" type="button" data-filter="schedule" aria-selected="false" role="tab">스케줄·할 일 <span class="num">8</span></button>
       <button class="tab" type="button" data-filter="connect" aria-selected="false" role="tab">연결·계정 <span class="num">3</span></button>
@@ -459,6 +550,44 @@
   </div>
 
   <main id="main">
+
+    <!-- 🤖 AI 허브 -->
+    <section class="card card--ai" data-section="ai" aria-labelledby="h-ai">
+      <div class="card-head">
+        <span class="ico" aria-hidden="true">🤖</span>
+        <h2 id="h-ai">AI 허브 <span class="at">한 번에 묻기</span></h2>
+        <span class="meta">3곳</span>
+      </div>
+
+      <div class="item ai-body" data-cat="ai">
+        <p class="ai-lede">질문을 한 번만 적어 두고 <b>Gemini · Claude · ChatGPT</b> 중 골라서 여세요. 누른 AI 창이 열리면서 질문은 클립보드에 복사됩니다.</p>
+
+        <textarea class="ai-input" id="aiq" rows="3" spellcheck="false"
+          placeholder="여기에 질문을 적고 아래 AI 버튼을 누르면 질문이 자동 복사된 상태로 바로 열려요"
+          aria-label="AI에게 물어볼 질문"></textarea>
+
+        <div class="ai-prompts" id="aiPrompts" aria-label="빠른 프롬프트">
+          <button class="pf" type="button" data-prompt="이 내용을 핵심 3줄로 요약해줘: ">핵심 3줄 요약</button>
+          <button class="pf" type="button" data-prompt="초등학생도 이해할 수 있게 아주 쉽게 설명해줘: ">초등학생도 이해하게 설명</button>
+          <button class="pf" type="button" data-prompt="인스타그램 카드뉴스에 쓸 짧은 문구 5개를 만들어줘. 주제: ">인스타 카드뉴스 문구 짜줘</button>
+          <button class="pf" type="button" data-prompt="네이버 블로그 글 제목 후보 5개를 뽑아줘. 주제: ">블로그 제목 5개 뽑기</button>
+        </div>
+
+        <div class="ai-btns">
+          <button class="ai-btn gemini" type="button" data-ai="gemini" aria-label="Gemini 열기">Gemini<small>열기</small></button>
+          <button class="ai-btn claude" type="button" data-ai="claude" aria-label="Claude 열기">Claude<small>열기</small></button>
+          <button class="ai-btn gpt" type="button" data-ai="gpt" aria-label="ChatGPT 열기">ChatGPT<small>열기</small></button>
+        </div>
+
+        <button class="ai-copy" type="button" id="aiCopy">📋 질문만 복사</button>
+
+        <p class="ai-hint">
+          <span id="aiCount">질문을 비워 두고 열어도 돼요</span>
+          <span class="sep">·</span>
+          <span>ChatGPT는 질문이 주소에 담겨 바로 전달돼요</span>
+        </p>
+      </div>
+    </section>
 
     <!-- 블로그 -->
     <section class="card card--blog" data-section="blog" aria-labelledby="h-blog">
@@ -683,8 +812,13 @@
 
   <footer>
     피쿠리 비서 · 김대웅(@kimdaeung59) 전용 대시보드<br>
-    마지막 업데이트 2026.12.01 00:30 <span class="dot">·</span> 체크 상태는 이 기기에 저장됩니다
+    마지막 업데이트 2026.12.01 02:05 <span class="dot">·</span> 체크 상태는 이 기기에 저장됩니다
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="tick" aria-hidden="true">✓</span>
+    <span class="toast-msg">질문이 복사됐어요!</span>
+  </div>
 </div>
 
 <script>
@@ -838,6 +972,160 @@
     });
   }
 
+  /* ── AI 허브 ────────────────────────────── */
+  var aiq = root.getElementById("aiq");
+  var aiCount = root.getElementById("aiCount");
+  var aiCopy = root.getElementById("aiCopy");
+  var toastEl = root.getElementById("toast");
+  var LS_AI = "pikuri.dashboard.aiq.v1";
+
+  var AI_PLACES = {
+    gemini: { name: "Gemini", url: "https://gemini.google.com/app" },
+    claude: { name: "Claude", url: "https://claude.ai/new" },
+    gpt:    { name: "ChatGPT", url: "https://chatgpt.com/" }
+  };
+
+  function aiText() { return aiq ? aiq.value.trim() : ""; }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    var m = toastEl.querySelector(".toast-msg");
+    if (m) m.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+      toastTimer = null;
+    }, 2800);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (err) { return false; }
+  }
+
+  function copyText(text) {
+    if (!text) return Promise.resolve(false);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; },
+                                                 function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function openPlace(url) {
+    var w = null;
+    try { w = window.open(url, "_blank"); } catch (err) { w = null; }
+    if (!w) {
+      showToast("팝업이 막혔어요 · 주소창 오른쪽에서 팝업을 허용해 주세요");
+      return false;
+    }
+    try { w.opener = null; } catch (err) {}
+    return true;
+  }
+
+  function syncAiCount() {
+    if (!aiCount) return;
+    var n = aiText().length;
+    aiCount.textContent = n ? n + "자 작성됨" : "질문을 비워 두고 열어도 돼요";
+  }
+
+  function saveDraft() {
+    try { window.localStorage.setItem(LS_AI, aiq ? aiq.value : ""); } catch (err) {}
+  }
+
+  function goAI(kind) {
+    var p = AI_PLACES[kind];
+    if (!p) return;
+    var text = aiText();
+    var url = (kind === "gpt" && text)
+      ? "https://chatgpt.com/?q=" + encodeURIComponent(text)
+      : p.url;
+
+    if (!text) {
+      if (openPlace(url)) showToast(p.name + " 열었어요 · 질문을 적으면 자동으로 복사돼요");
+      return;
+    }
+
+    // 질문을 먼저 복사한 뒤 창을 엽니다 (새 창이 뜨면 페이지 포커스를 잃어 복사가 실패할 수 있어요)
+    copyText(text).then(function (ok) {
+      if (!openPlace(url)) return;
+      if (kind === "gpt") {
+        showToast(ok ? "ChatGPT에 질문을 담아 열었어요 · 복사도 해 뒀어요"
+                     : "ChatGPT에 질문을 담아 열었어요");
+      } else {
+        showToast(ok ? "질문이 복사됐어요! " + p.name + " 창에 붙여넣기만 하세요"
+                     : p.name + " 창을 열었어요 · 질문은 직접 복사해 주세요");
+      }
+    });
+  }
+
+  Array.prototype.forEach.call(root.querySelectorAll(".ai-btn"), function (b) {
+    b.addEventListener("click", function () { goAI(b.dataset.ai); });
+  });
+
+  Array.prototype.forEach.call(root.querySelectorAll(".pf"), function (b) {
+    b.addEventListener("click", function () {
+      if (!aiq) return;
+      var p = b.dataset.prompt || (b.textContent || "").trim();
+      if (!p) return;
+      if (aiq.value.trim()) {
+        aiq.value = aiq.value.replace(/\s+$/, "") + "\n" + p;
+      } else {
+        aiq.value = p;
+      }
+      try {
+        aiq.focus();
+        aiq.setSelectionRange(aiq.value.length, aiq.value.length);
+      } catch (err) {}
+      saveDraft();
+      syncAiCount();
+    });
+  });
+
+  if (aiq) {
+    try {
+      var draft = window.localStorage.getItem(LS_AI);
+      if (draft) aiq.value = draft;
+    } catch (err) {}
+    aiq.addEventListener("input", function () { saveDraft(); syncAiCount(); });
+    aiq.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        goAI("gpt");
+      }
+    });
+  }
+
+  if (aiCopy) {
+    aiCopy.addEventListener("click", function () {
+      var text = aiText();
+      if (!text) {
+        showToast("먼저 질문을 적어 주세요");
+        if (aiq) aiq.focus();
+        return;
+      }
+      copyText(text).then(function (ok) {
+        showToast(ok ? "질문이 복사됐어요! 원하는 AI 창에 붙여넣기만 하세요"
+                     : "복사가 막혔어요 · 질문을 길게 눌러 직접 복사해 주세요");
+      });
+    });
+  }
+
+  syncAiCount();
   renderProgress();
   apply();
 })();
