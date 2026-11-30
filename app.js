@@ -1043,11 +1043,11 @@
 
   /* 평상시 캐릭터들이 잠깐 들르는 자리 (스테이지 대비 %) */
   var STG_SPOTS = [
-    { x: 84, y: 79, act: '커피 내리는 중' },
-    { x: 62, y: 70, act: '회의 자리 정리 중' },
-    { x: 12, y: 82, act: '기지개 켜는 중' },
-    { x: 45, y: 93, act: '사무실 산책 중' },
-    { x: 6, y: 74, act: '화분에 물 주는 중' }
+    { x: 84, y: 89, act: '커피 내리는 중' },
+    { x: 62, y: 72, act: '회의 자리 정리 중' },
+    { x: 12, y: 85, act: '기지개 켜는 중' },
+    { x: 45, y: 94, act: '사무실 산책 중' },
+    { x: 7, y: 77, act: '화분에 물 주는 중' }
   ];
 
   function stageColor(m, i) {
@@ -1127,7 +1127,7 @@
       var w = Math.min(slot * 0.9, 26);
       var shirt = stageColor(m, i);
       deskHTML += stageDeskHTML(m, i, cx - w / 2, w);
-      var homeY = 57.6;
+      var homeY = 56;
       charHTML += '<button class="char' + (m.active ? '' : ' off') + '" type="button" data-id="' + esc(m.id) + '"' +
         ' style="left:' + cx.toFixed(2) + '%;top:' + homeY + '%;z-index:' + Math.round(homeY * 10) + '"' +
         ' aria-label="' + esc(m.name) + ' 부르기">' +
@@ -1230,7 +1230,7 @@
       c.busy = true;
       if (c.el) { c.el.classList.add('meeting'); c.el.classList.remove('called'); }
       c.act = '회의 중';
-      stageMove(c, 40 + 26 * Math.cos(a), 77 + 11.5 * Math.sin(a), 1250 + i * 130);
+      stageMove(c, 40 + 26 * Math.cos(a), 77.5 + 12 * Math.sin(a), 1250 + i * 130);
     });
     stageSub('회의 중 · ' + n + '명');
   }
@@ -1242,7 +1242,7 @@
       c.busy = true;
       c.act = '불려 나옴';
       if (c.el) c.el.classList.add('called');
-      stageMove(c, c.home.x, Math.min(92, c.home.y + 8.5), 700);
+      stageMove(c, c.home.x, Math.min(93, c.home.y + 9), 700);
     });
   }
 
