@@ -878,9 +878,9 @@ footer.office-foot .dot{margin:0 4px;color:#C6D3CB}
   background:#fff;color:#2F4438;font-size:8.5px;font-weight:700;line-height:1.38;text-align:center;
   word-break:keep-all;white-space:normal;
   box-shadow:0 2px 7px rgba(28,58,42,.18),inset 0 0 0 1px #E4EFE8;
-  opacity:0;transition:opacity .16s,transform .18s;pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity .16s,transform .18s,visibility .16s;pointer-events:none;
 }
-.char .bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
+.char .bubble.show{opacity:1;visibility:visible;transform:translateX(-50%) scale(1)}
 .char .bubble::after{
   content:'';position:absolute;left:50%;bottom:-3.5px;width:7px;height:7px;margin-left:-3.5px;
   background:#fff;transform:rotate(45deg);border-radius:1px;
