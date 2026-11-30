@@ -1,15 +1,18 @@
 {
-  "name": "피쿠리 비서 대시보드 · 김대웅",
-  "short_name": "피쿠리",
-  "description": "김대웅님 전용 피쿠리 비서 대시보드 — 블로그 발행, 오늘의 스케줄, 연결 계정을 한 장에서.",
+  "name": "피쿠리 AI 전담팀 · 김대웅",
+  "short_name": "피쿠리팀",
+  "description": "김대웅님 전용 피쿠리 AI 전담팀 — 팀 단톡방에서 회의하고, 비서실에서 발행·스케줄·연결 계정을 한 번에.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
+  "id": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#F3F8F4",
   "theme_color": "#F3F8F4",
+  "categories": ["productivity", "utilities"],
   "icons": [
     {
       "src": "icon-192.png",
@@ -28,6 +31,18 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "팀 회의 열기",
+      "short_name": "팀 단톡방",
+      "url": "./?view=team"
+    },
+    {
+      "name": "비서실",
+      "short_name": "비서실",
+      "url": "./?view=office"
     }
   ]
 }
