@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="피쿠리팀">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="color-scheme" content="light">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <div class="app">
@@ -398,6 +398,7 @@
     </div>
     <p class="lede">회의록을 챙기거나 대화를 정리해요. 대화는 <b>이 기기에만</b> 저장됩니다.</p>
     <div class="menu">
+      <button type="button" id="btnCopyPrompt"><span class="mi" aria-hidden="true">🧾</span><span>전체 회의 프롬프트 복사<small>키 없이 ChatGPT·Gemini에 붙여넣어 회의시키기</small></span></button>
       <button type="button" id="btnCopyMinutes"><span class="mi" aria-hidden="true">📋</span><span>회의록 복사<small>지금까지의 대화를 마크다운으로 복사</small></span></button>
       <button type="button" id="btnExportMinutes"><span class="mi" aria-hidden="true">⬇️</span><span>회의록 내보내기<small>.md 파일로 저장</small></span></button>
       <button type="button" id="btnMembers2"><span class="mi" aria-hidden="true">👥</span><span>팀원 관리<small>팀원 추가·수정·삭제</small></span></button>
@@ -412,6 +413,6 @@
   <span class="tick" aria-hidden="true">✓</span><span id="toastMsg">저장했어요</span>
 </div>
 
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>

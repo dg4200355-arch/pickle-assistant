@@ -186,6 +186,11 @@ button{font-family:var(--font)}
   box-shadow:var(--shadow-sm);
 }
 .welcome .w-tag:active{transform:scale(.97)}
+.welcome .w-tag-copy{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:5px;
+  margin-top:2px;background:var(--mint-soft);border-color:#D6EEDF;color:var(--green);
+  padding:8px 10px;
+}
 
 /* 말풍선 */
 .msg{display:flex;gap:8px;align-items:flex-start;max-width:100%;animation:pop .22s ease both}

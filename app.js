@@ -265,6 +265,7 @@
           '<button class="w-tag" type="button" data-fill="@전체회의 겨울 가습기 글 제목이랑 구성 짜줘">가습기 글 구성 회의</button>' +
           '<button class="w-tag" type="button" data-fill="@전체회의 오늘 네이버 인기검색어로 블로그 주제 3개 뽑아줘">오늘 주제 뽑기</button>' +
           '<button class="w-tag" type="button" data-fill="@독자 내 블로그 첫 문단 좀 까줘">독자에게 혹평 받기</button>' +
+          '<button class="w-tag w-tag-copy" type="button" id="welcomeCopyPrompt">🧾 전체 회의 프롬프트 복사</button>' +
         '</div>' +
       '</div>';
   }
@@ -308,6 +309,7 @@
       chat.innerHTML = welcomeHTML() + typingHTML();
       $$('.w-tag', chat).forEach(function (b) {
         b.addEventListener('click', function () {
+          if (b.id === 'welcomeCopyPrompt') { copyMeetingPrompt(); return; }
           var input = $('#input');
           input.value = b.dataset.fill || '';
           writeText(LS.draft, input.value);
@@ -755,6 +757,38 @@
   }
 
   /* ── 회의록 ─────────────────────────────── */
+  function buildMeetingPrompt() {
+    var input = $('#input');
+    var typed = input ? input.value.trim() : '';
+    var lastUser = '';
+    for (var i = state.messages.length - 1; i >= 0; i--) {
+      if (state.messages[i].who === 'me') { lastUser = state.messages[i].text; break; }
+    }
+    var topic = typed || String(lastUser).replace(/@\s*전체\s*회의/g, '').replace(/@[가-힣A-Za-z0-9_]+/g, '').trim();
+    var team = state.members.filter(function (m) { return m.active || m.lead; }).map(function (m) {
+      return '- ' + m.emoji + ' ' + m.name + ' (' + (m.role || '팀원') + ')';
+    }).join('\n');
+    return [
+      '너는 김대웅님의 개인 AI 전담팀이다. 아래 팀원 역할로 회의를 진행해줘.',
+      '',
+      '[팀원]',
+      team,
+      '',
+      '[대웅님 요청]',
+      topic || '(여기에 요청을 적어 넣으세요. 예: 겨울 가습기 추천 글 제목이랑 구성 잡아줘)',
+      '',
+      '[진행 방식]',
+      '1. 팀장을 뺀 팀원이 위 순서대로 각 3~5줄씩 답한다. 앞 팀원의 말을 보고 보태거나 반박한다.',
+      '2. 팀장은 마지막에 "결론 2~3줄 + 다음 할 일 2~3개"로 정리한다.',
+      '3. 한국어 존댓말, 인사말 없이 바로 본론. 발언은 각각 600자 이내.'
+    ].join('\n');
+  }
+
+  function copyMeetingPrompt() {
+    copyText(buildMeetingPrompt()).then(function (ok) {
+      toast(ok ? '회의 프롬프트를 복사했어요 · ChatGPT·Gemini에 붙여넣기' : '복사가 막혔어요 · 직접 복사해 주세요', 3400);
+    });
+  }
   function buildMinutes() {
     var now = new Date();
     var lines = [
@@ -1073,6 +1107,10 @@
     $('#btnMemberCancel').addEventListener('click', function () { resetMemberForm(); });
 
     // 더보기
+    $('#btnCopyPrompt').addEventListener('click', function () {
+      copyMeetingPrompt();
+      closeSheet();
+    });
     $('#btnCopyMinutes').addEventListener('click', function () {
       if (!state.messages.length) { toast('아직 회의록이 없어요'); return; }
       copyText(buildMinutes()).then(function (ok) {
