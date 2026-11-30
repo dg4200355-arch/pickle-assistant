@@ -1,5 +1,5 @@
 /* 피쿠리 AI 전담팀 · 오프라인 앱 셸 캐시 */
-var CACHE = 'pikuri-team-v1';
+var CACHE = 'pikuri-team-v2';
 var ASSETS = [
   './',
   './index.html',

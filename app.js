@@ -185,12 +185,17 @@
     if (!s || s.provider === 'demo') return 'demo';
     return (s.keys && s.keys[s.provider]) ? s.provider : 'demo';
   }
+  function providerName() {
+    var p = activeProvider();
+    if (p === 'gemini') return 'Gemini';
+    if (p === 'openai') return 'OpenAI';
+    if (p === 'claude') return 'Claude';
+    return '체험 모드';
+  }
   function providerLabel() {
     var p = activeProvider();
     if (p === 'demo') return '체험 모드';
-    if (p === 'gemini') return 'Gemini 연결됨';
-    if (p === 'openai') return 'OpenAI 연결됨';
-    return 'Claude 연결됨';
+    return providerName() + ' 연결됨';
   }
 
   function pushMessage(m) {
@@ -216,8 +221,12 @@
       return '<span class="ra" title="' + esc(m.name) + '">' + esc(m.emoji) + '</span>';
     }).join('');
     $('#roomMembers').innerHTML = avs;
-    var talking = state.members.filter(function (m) { return m.active || m.lead; }).length;
-    $('#roomSub').textContent = '팀원 ' + state.members.length + '명 · 회의 ' + talking + '명 · 대화 ' + state.messages.filter(function (m) { return m.who !== 'system'; }).length + '개';
+    var talking = state.members.filter(function (m) { return m.active && !m.lead; }).length + (getLead() ? 1 : 0);
+    var total = state.members.length;
+    var said = state.messages.filter(function (m) { return m.who !== 'system'; }).length;
+    var sub = '팀원 ' + total + '명';
+    if (talking < total) sub += ' · 회의 ' + talking + '명';
+    $('#roomSub').textContent = sub + ' · 대화 ' + said + '개';
   }
 
   function renderMentions() {
@@ -449,10 +458,12 @@
     var t = String(text || '')
       .replace(/@\s*전체\s*회의/g, '')
       .replace(/@[가-힣A-Za-z0-9_]+/g, '')
+      .replace(/(짜|만들어|뽑아|정리해|알려|추천해|고쳐|해)\s*줘[.!?~]*$/g, '')
+      .replace(/[.!?~]+$/g, '')
       .replace(/\s+/g, ' ')
       .trim();
     if (!t) return '이번 일';
-    return t.length > 42 ? t.slice(0, 42) + '…' : t;
+    return t.length > 28 ? t.slice(0, 28) + '…' : t;
   }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
@@ -463,33 +474,33 @@
     if (lead) {
       var first = prior && prior[0] ? prior[0].name : '팀원';
       return pick([
-        '정리하면 이렇게 가면 됩니다.\n1) 주제를 한 문장으로 좁히기 — "' + t + '"\n2) 독자가 궁금해할 비교·가격·사용 상황 넣기\n3) 마지막에 한 줄 요약과 다음 행동 붙이기\n\n다음 할 일: 제목 3개 뽑기 → 첫 문단 쓰기 → 사진 3장 넣기.\n지금은 체험 모드라 역할 연기로 정리했어요. ⚙️에서 Gemini 키를 넣으면 진짜 팀 회의가 됩니다.',
-        '결론부터 말씀드리면 "' + t + '"는 오늘 안에 초안까지 가능해요.\n· ' + first + '가 잡은 방향으로 제목 2개만 먼저 뽑고\n· 본문은 3개 소제목으로 나눠 800~1,200자\n· 마지막에 가격·스펙 표 한 줄 넣기\n\n바로 시작할까요? (체험 모드 · ⚙️에서 Gemini 키를 연결하면 실제 AI가 정리해요)'
+        '정리하면 이렇게 가면 됩니다.\n1) 주제를 한 문장으로 좁히기\n2) 독자가 궁금해할 비교·가격·사용 상황 넣기\n3) 마지막에 한 줄 요약과 다음 행동 붙이기\n\n다음 할 일: 제목 3개 뽑기 → 첫 문단 쓰기 → 사진 3장 넣기\n\n지금은 체험 모드라 역할 연기로 정리했어요. ⚙️에서 Gemini 키를 넣으면 진짜 팀 회의가 됩니다.',
+        '결론부터 말씀드리면 오늘 안에 초안까지 가능해요.\n· ' + first + '가 잡은 방향으로 제목 2개만 먼저\n· 본문은 소제목 3개로 800~1,200자\n· 마지막에 가격·스펙 표 한 줄\n\n바로 시작할까요? (체험 모드 · ⚙️에서 Gemini 키를 연결하면 실제 AI가 정리해요)'
       ]);
     }
 
     var role = (member.role || '') + ' ' + (member.name || '');
     if (/기획|트렌드|키워드/.test(role) || member.id === 'planner') {
       return pick([
-        '"' + t + '"라면 키워드는 이렇게 잡아보세요.\n· 메인: ' + t + '\n· 서브: 추천, 비교, 가성비, 원룸\n· 제목안: "' + t + ' 3가지 비교", "돈 아끼는 ' + t + ' 고르는 법"\n발행은 저녁 7~9시가 검색 유입에 유리해요.',
-        '지금 검색 흐름을 보면 "' + t + '"는 비교·가격 키워드가 붙을 때 유입이 커져요.\n· 목차: 도입(고민) → 3개 비교 → 추천 1개 → 주의점\n· 제목에 숫자(3가지)와 대상(원룸·사무실)을 넣기\n이렇게 잡으면 검색으로 들어오는 사람이 오래 머물러요.'
+        '키워드는 이렇게 잡아보세요.\n· 메인: ' + t + '\n· 서브: 추천, 비교, 가성비, 원룸\n· 제목안: "' + t + ' 3가지 비교"\n발행은 저녁 7~9시가 검색 유입에 유리해요.',
+        '지금 검색 흐름에서는 비교·가격 키워드가 붙을 때 유입이 커져요.\n· 목차: 도입(고민) → 3개 비교 → 추천 1개 → 주의점\n· 제목에 숫자(3가지)와 대상(원룸·사무실)을 넣기\n주제: ' + t
       ]);
     }
     if (/문체|가독성|편집|에디터/.test(role) || member.id === 'editor') {
       return pick([
-        '문장은 이렇게 다듬으면 좋아요.\n· 첫 문단은 결론부터 한 문장 ("' + t + '는 3가지만 보면 됩니다")\n· 한 문단 3줄 넘기지 않기\n· 소제목 3개로 끊고, 마지막에 한 줄 요약\n긴 문장은 두 개로 쪼개는 것만으로도 읽는 속도가 달라져요.',
-        '지금 흐름은 좋은데 설명이 길어요.\n· 접속사("그래서", "또한")를 절반만 남기기\n· 같은 말 반복은 지우고 숫자·사례로 바꾸기\n· 강조는 굵게 한 군데만\n이 세 가지만 해도 모바일에서 훨씬 잘 읽혀요.'
+        '첫 문단은 결론부터 시작해 보세요.\n· 한 문단은 3줄 넘기지 않기\n· 소제목 3개로 끊고, 마지막에 한 줄 요약\n· 긴 문장은 둘로 쪼개기\n이것만 해도 모바일에서 읽는 속도가 달라져요.',
+        '지금 흐름은 좋은데 설명이 길어요.\n· 접속사("그래서", "또한")를 절반만 남기기\n· 같은 말 반복은 지우고 숫자·사례로 바꾸기\n· 강조는 굵게 한 군데만\n이 세 가지만 해도 훨씬 잘 읽혀요.'
       ]);
     }
     if (/비판|검증|독자/.test(role) || member.id === 'reader') {
       return pick([
-        '솔직히 말할게요. "' + t + '"라는 말만 보고는 끝까지 안 읽어요.\n· 광고인지 정보인지 첫 화면에서 안 보여요\n· 가격대와 단점이 없어서 신뢰가 안 가요\n· 실제 사용 상황(원룸? 사무실?)을 먼저 말해주세요',
-        '읽다가 두 군데서 나갔어요.\n1) "최고", "완벽" 같은 표현은 근거가 없으면 빼주세요\n2) 스펙만 나열하면 저는 비교를 못 해요 — 표로 3개만\n3) 마지막에 "그래서 뭘 사야 하는데?"에 답이 없어요'
+        '솔직히 말할게요. 첫 화면에서 광고인지 정보인지 안 보이면 바로 나가요.\n· 가격대와 단점이 없으면 신뢰가 안 가요\n· 실제 사용 상황(원룸? 사무실?)을 먼저 말해주세요\n· "최고", "완벽" 같은 표현은 근거가 있을 때만',
+        '읽다가 두 군데서 나갔어요.\n1) "최고", "완벽" 같은 표현은 근거가 없으면 빼주세요\n2) 스펙만 나열하면 비교를 못 해요 — 표로 3개만\n3) 마지막에 "그래서 뭘 사야 하는데?"에 답이 없어요\n주제: ' + t
       ]);
     }
     return pick([
-      member.name + ' 역할로 보면, "' + t + '"에서 먼저 정할 건 기준이에요.\n· 누구를 위한 건지 한 줄로\n· 무엇을 비교할지 2~3개\n· 어떤 결론을 줄지 한 문장\n이 순서로 잡으면 흔들리지 않아요.',
-      '제 담당(' + (member.role || '팀원') + ')에서 보면 이렇게 정리됩니다.\n· 핵심: ' + t + '\n· 다음 단계: 초안 1개 먼저 만들고 회의 다시 부르기'
+      member.name + ' 역할로 보면 이렇게 정리됩니다.\n· 주제: ' + t + '\n· 누구를 위한 건지 한 줄로\n· 무엇을 비교할지 2~3개\n· 어떤 결론을 줄지 한 문장',
+      '제 담당(' + (member.role || '팀원') + ')에서 보면,\n· 핵심: ' + t + '\n· 다음 단계: 초안 1개 먼저 만들고 회의 다시 부르기'
     ]);
   }
 
@@ -836,7 +847,7 @@
         : '키가 비어 있어서 체험 모드로 동작해요. ⚙️에서 키를 넣어 주세요.', ts: Date.now() });
       renderChat();
     } else {
-      pushMessage({ who: 'system', text: providerLabel() + ' 으로 연결했어요. 이제 팀원들이 실제 AI로 답합니다.', ts: Date.now() });
+      pushMessage({ who: 'system', text: providerName() + ' 연결 완료. 이제 팀원들이 실제 AI로 답합니다.', ts: Date.now() });
       renderChat();
     }
     closeSheet();
