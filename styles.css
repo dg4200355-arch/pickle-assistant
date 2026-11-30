@@ -874,7 +874,7 @@ footer.office-foot .dot{margin:0 4px;color:#C6D3CB}
 }
 .char .bubble{
   position:absolute;left:0;bottom:calc(var(--stage-h)*.205 + 3px);
-  transform:translateX(-50%) scale(.9);max-width:116px;padding:3px 6px;border-radius:7px;
+  transform:translateX(-50%) scale(.9);width:102px;padding:3px 5px;border-radius:7px;
   background:#fff;color:#2F4438;font-size:8.5px;font-weight:700;line-height:1.38;text-align:center;
   word-break:keep-all;white-space:normal;
   box-shadow:0 2px 7px rgba(28,58,42,.18),inset 0 0 0 1px #E4EFE8;
