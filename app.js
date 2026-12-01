@@ -1457,6 +1457,36 @@
      읽기 실패(오프라인·파일 없음)면 index.html 에 박아 둔 정적 목록을 그대로 보여준다. */
   var BLOG_MAX = 6;
 
+  /* 노출도 5단계 — blog.json 의 exposure.level 값만 그대로 쓴다. 값이 없으면 측정 전으로 둔다. */
+  var EX_LEVELS = {
+    very_strong: { cls: 'very-strong', label: '노출 아주 강함' },
+    strong: { cls: 'strong', label: '노출 강함' },
+    normal: { cls: 'normal', label: '노출 보통' },
+    weak: { cls: 'weak', label: '노출 약함' },
+    very_weak: { cls: 'very-weak', label: '노출 아주 약함' }
+  };
+
+  function exposureInfo(ex) {
+    var lv = (ex && typeof ex === 'object' && EX_LEVELS[ex.level]) ? EX_LEVELS[ex.level] : null;
+    if (!lv) {
+      return { cls: 'pending', label: '노출 측정 전', note: '순위·조회 미확인 · 추측하지 않음', pending: true };
+    }
+    var name = String(ex.label || '').replace(/^노출\s*/, '').trim();
+    return {
+      cls: lv.cls,
+      label: name ? '노출 ' + name : lv.label,
+      note: String(ex.note || '').trim(),
+      pending: false
+    };
+  }
+
+  function shortStamp(value) {
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return '';
+    return ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2)
+      + ' ' + timeText(d.getTime());
+  }
+
   function initBlogCard() {
     var card = $('.card[data-cat="blog"]');
     if (!card || !window.fetch) return;
@@ -1480,13 +1510,19 @@
       if (!p || !p.url || !p.title) return;
       var kind = p.badge === 'shop' ? 'shop' : 'news';
       var when = [p.date, p.time].filter(Boolean).join(' ');
+      var ex = exposureInfo(p.exposure);
       html += '<li>'
         + '<a class="post" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">'
+        + '<span class="post-tags">'
         + '<span class="badge ' + kind + '">' + esc(p.badge_label || '') + '</span>'
+        + '<span class="ex ex-' + ex.cls + '">' + esc(ex.label) + '</span>'
+        + '</span>'
         + '<span class="post-title">' + esc(p.title) + '</span>'
         + '<span class="post-foot">blog.naver.com/' + esc(blogId)
         + (when ? ' · ' + esc(when) : '')
         + ' · 발행 완료 <span class="go">열기 ↗</span></span>'
+        + '<span class="post-expo' + (ex.pending ? ' is-pending' : '') + '">'
+        + '<span class="k">노출 근거</span>' + esc(ex.note || '기록 없음') + '</span>'
         + '</a></li>';
     });
     if (!html) return;
@@ -1494,6 +1530,12 @@
 
     var blogName = $('.card-head h3 .at', card);
     if (blogName && data.blog_title) blogName.textContent = data.blog_title;
+
+    var when = $('.expo-scale .when', card);
+    if (when) {
+      var checked = shortStamp(data.exposure_checked_at);
+      when.textContent = checked ? checked + ' 확인' : '글별 확인값';
+    }
 
     var today = Number(data.today_count) || 0;
     // 동기화 시각 이후 자정이 지나면 오늘 편수가 틀어지므로, 글 날짜로 한 번 더 센다.

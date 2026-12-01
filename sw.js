@@ -1,12 +1,12 @@
 /* 피쿠리 AI 전담팀 · 오프라인 앱 셸 캐시
    - HTML/CSS/JS 는 네트워크 우선(새 배포가 바로 반영), 실패하면 캐시로 연다.
 */
-var CACHE = 'pikuri-team-v11';
+var CACHE = 'pikuri-team-v12';
 var ASSETS = [
   './',
   './index.html',
-  './styles.css?v=9',
-  './app.js?v=9',
+  './styles.css?v=10',
+  './app.js?v=10',
   './blog.json',
   './manifest.json',
   './hero-art.jpg',

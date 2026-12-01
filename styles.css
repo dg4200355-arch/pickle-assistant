@@ -419,6 +419,52 @@ button{font-family:var(--font)}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px}
 .badge.shop{color:#B45309;background:#FEF3C7}
 .badge.news{color:#1D4ED8;background:#E8EEFD}
+.post-tags{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+
+/* 노출도 5단계 뱃지 */
+.ex{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;font-weight:800;line-height:1.3;
+  padding:2px 7px;border-radius:6px;border:1px solid transparent;
+  white-space:nowrap;
+}
+.ex::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.9}
+.ex-very-strong{color:#0B6E4F;background:#D3F3E3;border-color:#A8E6C1}
+.ex-strong{color:#1F7A4C;background:#E8F8EF;border-color:#C9EDD9}
+.ex-normal{color:#946200;background:#FDF4D8;border-color:#F0DFA8}
+.ex-weak{color:#A75B12;background:#FCEEE2;border-color:#F0D8C2}
+.ex-very-weak{color:#A23B3B;background:#FBEBEB;border-color:#EFD3D3}
+.ex-pending{color:#7C8A93;background:#F4F6F5;border-color:#E3E9E6}
+.ex-pending::before{opacity:.5}
+
+/* 카드 상단 노출도 기준 한 줄 */
+.expo-scale{
+  display:flex;align-items:center;flex-wrap:wrap;gap:0 9px;
+  margin:-3px 0 10px;font-size:10px;font-weight:700;color:var(--muted-2);line-height:1.75;
+}
+.expo-scale .label{
+  flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--green);
+  background:var(--mint-soft);border-radius:5px;padding:1px 6px;
+}
+.expo-scale .lv{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.expo-scale .lv i{display:block;width:6px;height:6px;border-radius:50%}
+.expo-scale .d0{background:#0B6E4F}
+.expo-scale .d1{background:#1F7A4C}
+.expo-scale .d2{background:#C99400}
+.expo-scale .d3{background:#C4701F}
+.expo-scale .d4{background:#B05050}
+.expo-scale .when{flex:0 0 auto;margin-left:auto;font-size:9.5px;font-weight:700;color:#9DA9A3}
+
+/* 글별 노출 근거 */
+.post-expo{
+  display:flex;align-items:baseline;gap:5px;margin-top:6px;padding-top:6px;
+  border-top:1px dashed #E7F0EA;font-size:10.5px;font-weight:600;color:var(--muted-2);line-height:1.45;
+}
+.post-expo .k{
+  flex:0 0 auto;font-size:9.5px;font-weight:800;color:#3E6B54;
+  background:#EFF7F2;border-radius:5px;padding:1px 5px;
+}
+.post-expo.is-pending .k{color:#8A9A90;background:#F4F7F5}
 .post-title{display:block;margin:7px 0 6px;font-size:13.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
 .post-foot{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted-2);font-weight:700}
 .post-foot .go{margin-left:auto;color:var(--green);font-weight:800}

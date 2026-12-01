@@ -43,6 +43,12 @@ SHOP_WORDS = (
 )
 MODEL_RE = re.compile(r"[A-Z]{2,4}[- ]?\d{2,4}[A-Za-z0-9]*")
 
+# 노출도(exposure)는 사람이 네이버 블로그탭·조회수로 직접 확인해 넣는 값이다.
+# 스크립트는 이 값을 만들지 않고, 기존 blog.json 의 값을 그대로 옮겨 보존만 한다.
+EXPOSURE_KEYS = ("level", "label", "note", "checked_at")
+EXPOSURE_COMMENT = ("scripts/sync-blog.py 가 네이버 블로그 RSS 로 자동 생성합니다. "
+                    "글별 노출도(exposure)는 사람이 직접 확인해 넣은 값이며 스크립트가 갱신해도 그대로 보존됩니다.")
+
 
 def log(msg):
     print("[sync-blog] " + msg, flush=True)
@@ -104,6 +110,7 @@ def build(blog_id=BLOG_ID):
             "category": category,
             "badge": b_kind,
             "badge_label": b_label,
+            "exposure": None,  # 순위·노출 확인 전. 기존 값은 merge_exposure() 가 채운다.
         })
 
     if not posts:
@@ -115,7 +122,7 @@ def build(blog_id=BLOG_ID):
     today_count = sum(1 for p in posts if p["day"] == today)
 
     return {
-        "_comment": "scripts/sync-blog.py 가 네이버 블로그 RSS 로 자동 생성합니다. 직접 고치지 마세요.",
+        "_comment": EXPOSURE_COMMENT,
         "source": RSS_URL.format(blog_id=blog_id),
         "blog_id": blog_id,
         "blog_title": blog_title,
@@ -127,6 +134,49 @@ def build(blog_id=BLOG_ID):
         "latest": {k: posts[0][k] for k in ("title", "url", "date", "time", "published")},
         "posts": posts[:MAX_POSTS],
     }
+
+
+def post_key(url):
+    return clean_url(url or "")
+
+
+def clean_exposure(value):
+    """저장된 exposure 값에서 쓸 수 있는 문자열 항목만 남긴다."""
+    if not isinstance(value, dict):
+        return None
+    out = {}
+    for k in EXPOSURE_KEYS:
+        v = value.get(k)
+        if isinstance(v, str) and v.strip():
+            out[k] = v.strip()
+    return out or None
+
+
+def merge_exposure(data, old):
+    """RSS 로 새로 만든 data 에 기존 blog.json 의 글별 노출도를 URL 로 맞춰 되살린다.
+
+    - 같은 URL 의 글: level·label·note·checked_at 을 그대로 보존
+    - 새로 올라온 글: exposure = None (대시보드에서 '측정 전'으로 표시)
+    - 예전 파일에 없는 항목(exposure_checked_at 등)은 그대로 이어받는다
+    """
+    if not isinstance(old, dict):
+        return data
+    prev_posts = old.get("posts")
+    if isinstance(prev_posts, list):
+        prev = {}
+        for p in prev_posts:
+            if not isinstance(p, dict):
+                continue
+            key = post_key(p.get("url"))
+            ex = clean_exposure(p.get("exposure"))
+            if key and ex:
+                prev[key] = ex
+        for p in data["posts"]:
+            p["exposure"] = prev.get(post_key(p["url"]))
+    for k in ("exposure_checked_at", "exposure_scale"):
+        if old.get(k) and not data.get(k):
+            data[k] = old[k]
+    return data
 
 
 def load_existing(path):
@@ -171,6 +221,7 @@ def main():
         return 1
 
     old = load_existing(out_path)
+    merge_exposure(data, old)
     unchanged = same_content(old, data)
     log("최신 글 %s (%s) · 오늘 %d편 · 피드 %d편"
         % (data["latest"]["title"][:40], data["latest"]["date"] + " " + data["latest"]["time"],
