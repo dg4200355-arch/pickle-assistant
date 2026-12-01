@@ -1451,6 +1451,59 @@
     autoGrow();
   }
 
+  /* ── 블로그 카드: blog.json 으로 자동 갱신 ────────────
+     네이버 블로그 RSS(rss.blog.naver.com)는 CORS 헤더를 주지 않아 브라우저에서 직접 못 읽는다.
+     저장소의 blog.json 을 scripts/sync-blog.py 가 정기적으로 갱신하고, 이 코드는 그것만 읽는다.
+     읽기 실패(오프라인·파일 없음)면 index.html 에 박아 둔 정적 목록을 그대로 보여준다. */
+  var BLOG_MAX = 6;
+
+  function initBlogCard() {
+    var card = $('.card[data-cat="blog"]');
+    if (!card || !window.fetch) return;
+    fetch('blog.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) { renderBlogCard(card, data); })
+      .catch(function () { /* 정적 목록 유지 */ });
+  }
+
+  function renderBlogCard(card, data) {
+    var posts = (data && data.posts) || [];
+    var list = $('.posts', card);
+    if (!list || !posts.length) return;
+
+    var blogId = data.blog_id || 'ofle14';
+    var html = '';
+    posts.slice(0, BLOG_MAX).forEach(function (p) {
+      if (!p || !p.url || !p.title) return;
+      var kind = p.badge === 'shop' ? 'shop' : 'news';
+      var when = [p.date, p.time].filter(Boolean).join(' ');
+      html += '<li>'
+        + '<a class="post" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">'
+        + '<span class="badge ' + kind + '">' + esc(p.badge_label || '') + '</span>'
+        + '<span class="post-title">' + esc(p.title) + '</span>'
+        + '<span class="post-foot">blog.naver.com/' + esc(blogId)
+        + (when ? ' · ' + esc(when) : '')
+        + ' · 발행 완료 <span class="go">열기 ↗</span></span>'
+        + '</a></li>';
+    });
+    if (!html) return;
+    list.innerHTML = html;
+
+    var blogName = $('.card-head h3 .at', card);
+    if (blogName && data.blog_title) blogName.textContent = data.blog_title;
+
+    var today = Number(data.today_count) || 0;
+    var latestTime = (data.latest && data.latest.time) || '';
+    var meta = $('.meta', card);
+    if (meta) meta.textContent = '오늘 ' + today + '편' + (latestTime ? ' · 최신 ' + latestTime : '');
+
+    var chipNum = $('#chipBlogCount');
+    if (chipNum) chipNum.textContent = today + '편';
+  }
+
   function init() {
     loadMembers();
     loadMessages();
@@ -1463,6 +1516,7 @@
     renderMentions();
     renderChat();
     updateComposerState();
+    initBlogCard();
     var forced = '';
     try { forced = new URLSearchParams(location.search).get('view') || ''; } catch (e) {}
     var lastView = forced || readText('pikuri.team.view.v1');

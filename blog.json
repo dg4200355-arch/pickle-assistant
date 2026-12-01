@@ -1,0 +1,152 @@
+{
+  "_comment": "scripts/sync-blog.py 가 네이버 블로그 RSS 로 자동 생성합니다. 직접 고치지 마세요.",
+  "source": "https://rss.blog.naver.com/ofle14.xml",
+  "blog_id": "ofle14",
+  "blog_title": "생활가전수다방",
+  "generated_at": "2026-12-01T20:44:41+09:00",
+  "generated_at_display": "12.01 20:44",
+  "today": "2026-12-01",
+  "today_count": 3,
+  "total_in_feed": 50,
+  "latest": {
+    "title": "사무실 책상 밑·캠핑 미니 온풍기 추천, 한일 PTC 히터 26년 신제품 소비전력·안전장치 정리",
+    "url": "https://blog.naver.com/ofle14/224500078987",
+    "date": "12.01",
+    "time": "18:34",
+    "published": "2026-12-01T18:34:05+09:00"
+  },
+  "posts": [
+    {
+      "title": "사무실 책상 밑·캠핑 미니 온풍기 추천, 한일 PTC 히터 26년 신제품 소비전력·안전장치 정리",
+      "url": "https://blog.naver.com/ofle14/224500078987",
+      "published": "2026-12-01T18:34:05+09:00",
+      "date": "12.01",
+      "time": "18:34",
+      "day": "2026-12-01",
+      "category": "생활리빙",
+      "badge": "shop",
+      "badge_label": "리빙·가전 추천"
+    },
+    {
+      "title": "주가 누르기 방지법 뜻과 적용 대상, PBR 0.8 미만 상장사 1439곳 상속세 변화 정리",
+      "url": "https://blog.naver.com/ofle14/224499825287",
+      "published": "2026-12-01T15:33:34+09:00",
+      "date": "12.01",
+      "time": "15:33",
+      "day": "2026-12-01",
+      "category": "생활리빙",
+      "badge": "news",
+      "badge_label": "트렌드·정보"
+    },
+    {
+      "title": "서울 아파트 월세 150만원 시대? 10월 주택통계로 본 전세 감소와 월세 비중 70% 이유",
+      "url": "https://blog.naver.com/ofle14/224499343647",
+      "published": "2026-12-01T09:46:00+09:00",
+      "date": "12.01",
+      "time": "09:46",
+      "day": "2026-12-01",
+      "category": "생활리빙",
+      "badge": "news",
+      "badge_label": "트렌드·정보"
+    },
+    {
+      "title": "원룸·사무실 겨울 가습기 추천, 3.5L 대용량 통세척 듀플렉스 DP-G50UH 가성비 정리",
+      "url": "https://blog.naver.com/ofle14/224498909378",
+      "published": "2026-11-30T23:00:55+09:00",
+      "date": "11.30",
+      "time": "23:00",
+      "day": "2026-11-30",
+      "category": "생활리빙",
+      "badge": "shop",
+      "badge_label": "리빙·가전 추천"
+    },
+    {
+      "title": "코스피 5220선 회복에 모건스탠리 \"내년 7000 간다\"…오늘 네이버 뉴스 1위 이슈 총정리",
+      "url": "https://blog.naver.com/ofle14/224498898337",
+      "published": "2026-11-30T22:51:51+09:00",
+      "date": "11.30",
+      "time": "22:51",
+      "day": "2026-11-30",
+      "category": "생활리빙",
+      "badge": "news",
+      "badge_label": "트렌드·정보"
+    },
+    {
+      "title": "집과 사무실에서는 어떻게? 휴엘레 HH-2413R 온풍기 활용 포인트",
+      "url": "https://blog.naver.com/ofle14/224482577154",
+      "published": "2026-11-18T22:10:16+09:00",
+      "date": "11.18",
+      "time": "22:10",
+      "day": "2026-11-18",
+      "category": "생활리빙",
+      "badge": "shop",
+      "badge_label": "리빙·가전 추천"
+    },
+    {
+      "title": "신생아 시신 발견 소식을 접한 분을 위한 하남 수사 상황 안내",
+      "url": "https://blog.naver.com/ofle14/224482542537",
+      "published": "2026-11-18T21:42:21+09:00",
+      "date": "11.18",
+      "time": "21:42",
+      "day": "2026-11-18",
+      "category": "일상스토리",
+      "badge": "news",
+      "badge_label": "트렌드·정보"
+    },
+    {
+      "title": "코스피 5000선 붕괴가 궁금한 분을 위한 하락 배경 안내",
+      "url": "https://blog.naver.com/ofle14/224481183224",
+      "published": "2026-11-17T23:20:00+09:00",
+      "date": "11.17",
+      "time": "23:20",
+      "day": "2026-11-17",
+      "category": "일상스토리",
+      "badge": "news",
+      "badge_label": "트렌드·정보"
+    },
+    {
+      "title": "앰퍼샌드원 나캠든 소식이 궁금한 분을 위한 약 7kg 감량과 컴백 준비 안내",
+      "url": "https://blog.naver.com/ofle14/224480803702",
+      "published": "2026-11-17T17:31:34+09:00",
+      "date": "11.17",
+      "time": "17:31",
+      "day": "2026-11-17",
+      "category": "일상스토리",
+      "badge": "news",
+      "badge_label": "트렌드·정보"
+    },
+    {
+      "title": "앰퍼샌드원 나캠든 소식이 궁금한 분을 위한 약 7kg 감량과 컴백 준비 안내",
+      "url": "https://blog.naver.com/ofle14/224480786713",
+      "published": "2026-11-17T17:30:00+09:00",
+      "date": "11.17",
+      "time": "17:30",
+      "day": "2026-11-17",
+      "category": "일상스토리",
+      "badge": "news",
+      "badge_label": "트렌드·정보"
+    },
+    {
+      "title": "IMF 한국 성장률 상향이 궁금한 분을 위한 긴축 권고 안내",
+      "url": "https://blog.naver.com/ofle14/224480768605",
+      "published": "2026-11-17T17:20:00+09:00",
+      "date": "11.17",
+      "time": "17:20",
+      "day": "2026-11-17",
+      "category": "일상스토리",
+      "badge": "news",
+      "badge_label": "트렌드·정보"
+    },
+    {
+      "title": "수능 AI 스마트안경 반입 금지, 일반 뿔테안경과 구분할 점",
+      "url": "https://blog.naver.com/ofle14/224479831683",
+      "published": "2026-11-17T00:40:00+09:00",
+      "date": "11.17",
+      "time": "00:40",
+      "day": "2026-11-17",
+      "category": "일상스토리",
+      "badge": "news",
+      "badge_label": "트렌드·정보"
+    }
+  ]
+}
