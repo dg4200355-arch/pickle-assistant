@@ -1496,6 +1496,15 @@
     if (blogName && data.blog_title) blogName.textContent = data.blog_title;
 
     var today = Number(data.today_count) || 0;
+    // 동기화 시각 이후 자정이 지나면 오늘 편수가 틀어지므로, 글 날짜로 한 번 더 센다.
+    var now = new Date();
+    var todayKey = now.getFullYear() + '-'
+      + ('0' + (now.getMonth() + 1)).slice(-2) + '-'
+      + ('0' + now.getDate()).slice(-2);
+    var counted = 0;
+    posts.forEach(function (p) { if (p && p.day === todayKey) counted++; });
+    today = counted;
+
     var latestTime = (data.latest && data.latest.time) || '';
     var meta = $('.meta', card);
     if (meta) meta.textContent = '오늘 ' + today + '편' + (latestTime ? ' · 최신 ' + latestTime : '');
