@@ -1505,9 +1505,16 @@
     posts.forEach(function (p) { if (p && p.day === todayKey) counted++; });
     today = counted;
 
-    var latestTime = (data.latest && data.latest.time) || '';
+    var latest = data.latest || {};
+    var latestLabel = '';
+    if (latest.time) {
+      // 오늘 글이 아직 없으면 시각만 보여주면 어제 글인지 알 수 없어 날짜도 붙인다.
+      latestLabel = (latest.published && latest.published.slice(0, 10) === todayKey)
+        ? ' · 최신 ' + latest.time
+        : ' · 최신 ' + [latest.date, latest.time].filter(Boolean).join(' ');
+    }
     var meta = $('.meta', card);
-    if (meta) meta.textContent = '오늘 ' + today + '편' + (latestTime ? ' · 최신 ' + latestTime : '');
+    if (meta) meta.textContent = '오늘 ' + today + '편' + latestLabel;
 
     var chipNum = $('#chipBlogCount');
     if (chipNum) chipNum.textContent = today + '편';
