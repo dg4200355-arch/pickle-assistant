@@ -3,19 +3,30 @@
   "source": "https://rss.blog.naver.com/ofle14.xml",
   "blog_id": "ofle14",
   "blog_title": "생활가전수다방",
-  "generated_at": "2026-12-01T20:44:41+09:00",
-  "generated_at_display": "12.01 20:44",
+  "generated_at": "2026-12-01T21:58:02+09:00",
+  "generated_at_display": "12.01 21:58",
   "today": "2026-12-01",
-  "today_count": 3,
+  "today_count": 4,
   "total_in_feed": 50,
   "latest": {
-    "title": "사무실 책상 밑·캠핑 미니 온풍기 추천, 한일 PTC 히터 26년 신제품 소비전력·안전장치 정리",
-    "url": "https://blog.naver.com/ofle14/224500078987",
+    "title": "유진투자증권 다올투자증권 3002억 인수 합병, 자기자본 2조 증권사 도약과 남은 과제",
+    "url": "https://blog.naver.com/ofle14/224500317172",
     "date": "12.01",
-    "time": "18:34",
-    "published": "2026-12-01T18:34:05+09:00"
+    "time": "21:56",
+    "published": "2026-12-01T21:56:50+09:00"
   },
   "posts": [
+    {
+      "title": "유진투자증권 다올투자증권 3002억 인수 합병, 자기자본 2조 증권사 도약과 남은 과제",
+      "url": "https://blog.naver.com/ofle14/224500317172",
+      "published": "2026-12-01T21:56:50+09:00",
+      "date": "12.01",
+      "time": "21:56",
+      "day": "2026-12-01",
+      "category": "생활리빙",
+      "badge": "news",
+      "badge_label": "트렌드·정보"
+    },
     {
       "title": "사무실 책상 밑·캠핑 미니 온풍기 추천, 한일 PTC 히터 26년 신제품 소비전력·안전장치 정리",
       "url": "https://blog.naver.com/ofle14/224500078987",
@@ -132,17 +143,6 @@
       "published": "2026-11-17T17:20:00+09:00",
       "date": "11.17",
       "time": "17:20",
-      "day": "2026-11-17",
-      "category": "일상스토리",
-      "badge": "news",
-      "badge_label": "트렌드·정보"
-    },
-    {
-      "title": "수능 AI 스마트안경 반입 금지, 일반 뿔테안경과 구분할 점",
-      "url": "https://blog.naver.com/ofle14/224479831683",
-      "published": "2026-11-17T00:40:00+09:00",
-      "date": "11.17",
-      "time": "00:40",
       "day": "2026-11-17",
       "category": "일상스토리",
       "badge": "news",
