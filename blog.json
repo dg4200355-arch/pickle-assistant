@@ -3,19 +3,31 @@
   "source": "https://rss.blog.naver.com/ofle14.xml",
   "blog_id": "ofle14",
   "blog_title": "생활가전수다방",
-  "generated_at": "2026-12-02T13:32:33+09:00",
-  "generated_at_display": "12.02 13:32",
+  "generated_at": "2026-12-02T16:18:14+09:00",
+  "generated_at_display": "12.02 16:18",
   "today": "2026-12-02",
-  "today_count": 2,
+  "today_count": 3,
   "total_in_feed": 50,
   "latest": {
-    "title": "전월세 무타공 욕실 온풍기 추천, 에어리어 A3 IoT 벽걸이 설치·소비전력·주의점 정리",
-    "url": "https://blog.naver.com/ofle14/224501159055",
+    "title": "반차 4시간 근무 휴게시간 면제, 12월 10일 근로기준법 시행과 신청 방법 정리",
+    "url": "https://blog.naver.com/ofle14/224501394696",
     "date": "12.02",
-    "time": "13:30",
-    "published": "2026-12-02T13:30:05+09:00"
+    "time": "16:17",
+    "published": "2026-12-02T16:17:17+09:00"
   },
   "posts": [
+    {
+      "title": "반차 4시간 근무 휴게시간 면제, 12월 10일 근로기준법 시행과 신청 방법 정리",
+      "url": "https://blog.naver.com/ofle14/224501394696",
+      "published": "2026-12-02T16:17:17+09:00",
+      "date": "12.02",
+      "time": "16:17",
+      "day": "2026-12-02",
+      "category": "생활리빙",
+      "badge": "news",
+      "badge_label": "트렌드·정보",
+      "exposure": null
+    },
     {
       "title": "전월세 무타공 욕실 온풍기 추천, 에어리어 A3 IoT 벽걸이 설치·소비전력·주의점 정리",
       "url": "https://blog.naver.com/ofle14/224501159055",
@@ -172,18 +184,6 @@
       "published": "2026-11-17T23:20:00+09:00",
       "date": "11.17",
       "time": "23:20",
-      "day": "2026-11-17",
-      "category": "일상스토리",
-      "badge": "news",
-      "badge_label": "트렌드·정보",
-      "exposure": null
-    },
-    {
-      "title": "앰퍼샌드원 나캠든 소식이 궁금한 분을 위한 약 7kg 감량과 컴백 준비 안내",
-      "url": "https://blog.naver.com/ofle14/224480803702",
-      "published": "2026-11-17T17:31:34+09:00",
-      "date": "11.17",
-      "time": "17:31",
       "day": "2026-11-17",
       "category": "일상스토리",
       "badge": "news",
