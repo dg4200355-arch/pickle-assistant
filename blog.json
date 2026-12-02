@@ -26,7 +26,12 @@
       "category": "생활리빙",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "very_weak",
+        "label": "아주 약함",
+        "note": "검색 색인 미노출 · 조회 0",
+        "checked_at": "2026-12-02T22:10:00+09:00"
+      }
     },
     {
       "title": "전월세 무타공 욕실 온풍기 추천, 에어리어 A3 IoT 벽걸이 설치·소비전력·주의점 정리",
@@ -38,7 +43,12 @@
       "category": "생활리빙",
       "badge": "shop",
       "badge_label": "리빙·가전 추천",
-      "exposure": null
+      "exposure": {
+        "level": "very_weak",
+        "label": "아주 약함",
+        "note": "검색 색인 미노출 · 조회 0",
+        "checked_at": "2026-12-02T22:10:00+09:00"
+      }
     },
     {
       "title": "용인 반도체 국가산단 1호 팹 내년 초 착공, 2029년 10월 양산 가능할까",
@@ -50,7 +60,12 @@
       "category": "생활리빙",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "very_weak",
+        "label": "아주 약함",
+        "note": "검색 색인 미노출 · 조회 1",
+        "checked_at": "2026-12-02T22:10:00+09:00"
+      }
     },
     {
       "title": "유진투자증권 다올투자증권 3002억 인수 합병, 자기자본 2조 증권사 도약과 남은 과제",
@@ -63,10 +78,10 @@
       "badge": "news",
       "badge_label": "트렌드·정보",
       "exposure": {
-        "level": "normal",
-        "label": "보통",
-        "note": "블로그탭 17위 · 조회 6",
-        "checked_at": "2026-12-01T22:37:00+09:00"
+        "level": "weak",
+        "label": "약함",
+        "note": "색인 완료 · 30위 밖 · 누적 조회 6",
+        "checked_at": "2026-12-02T22:10:00+09:00"
       }
     },
     {
@@ -83,7 +98,7 @@
         "level": "weak",
         "label": "약함",
         "note": "색인 완료 · 30위 밖 · 조회 1",
-        "checked_at": "2026-12-01T22:37:00+09:00"
+        "checked_at": "2026-12-02T22:10:00+09:00"
       }
     },
     {
@@ -100,7 +115,7 @@
         "level": "weak",
         "label": "약함",
         "note": "색인 완료 · 30위 밖 · 조회 1",
-        "checked_at": "2026-12-01T22:37:00+09:00"
+        "checked_at": "2026-12-02T22:10:00+09:00"
       }
     },
     {
@@ -191,6 +206,6 @@
       "exposure": null
     }
   ],
-  "exposure_checked_at": "2026-12-01T22:37:00+09:00",
+  "exposure_checked_at": "2026-12-02T22:10:00+09:00",
   "exposure_scale": "1~5위 아주 강함 · 6~15위 강함 · 16~30위 보통 · 30위 밖 약함 · 누락 아주 약함"
 }
