@@ -3,19 +3,31 @@
   "source": "https://rss.blog.naver.com/ofle14.xml",
   "blog_id": "ofle14",
   "blog_title": "생활가전수다방",
-  "generated_at": "2026-12-02T16:18:14+09:00",
-  "generated_at_display": "12.02 16:18",
+  "generated_at": "2026-12-02T22:56:38+09:00",
+  "generated_at_display": "12.02 22:56",
   "today": "2026-12-02",
-  "today_count": 3,
+  "today_count": 4,
   "total_in_feed": 50,
   "latest": {
-    "title": "반차 4시간 근무 휴게시간 면제, 12월 10일 근로기준법 시행과 신청 방법 정리",
-    "url": "https://blog.naver.com/ofle14/224501394696",
+    "title": "1인용 소형 김치냉장고 추천, 삼성 김치플러스 뚜껑형 126L RP13 크기·전기세·단점 정리",
+    "url": "https://blog.naver.com/ofle14/224501858841",
     "date": "12.02",
-    "time": "16:17",
-    "published": "2026-12-02T16:17:17+09:00"
+    "time": "22:54",
+    "published": "2026-12-02T22:54:32+09:00"
   },
   "posts": [
+    {
+      "title": "1인용 소형 김치냉장고 추천, 삼성 김치플러스 뚜껑형 126L RP13 크기·전기세·단점 정리",
+      "url": "https://blog.naver.com/ofle14/224501858841",
+      "published": "2026-12-02T22:54:32+09:00",
+      "date": "12.02",
+      "time": "22:54",
+      "day": "2026-12-02",
+      "category": "생활리빙",
+      "badge": "shop",
+      "badge_label": "리빙·가전 추천",
+      "exposure": null
+    },
     {
       "title": "반차 4시간 근무 휴게시간 면제, 12월 10일 근로기준법 시행과 신청 방법 정리",
       "url": "https://blog.naver.com/ofle14/224501394696",
@@ -188,18 +200,6 @@
       "date": "11.18",
       "time": "21:42",
       "day": "2026-11-18",
-      "category": "일상스토리",
-      "badge": "news",
-      "badge_label": "트렌드·정보",
-      "exposure": null
-    },
-    {
-      "title": "코스피 5000선 붕괴가 궁금한 분을 위한 하락 배경 안내",
-      "url": "https://blog.naver.com/ofle14/224481183224",
-      "published": "2026-11-17T23:20:00+09:00",
-      "date": "11.17",
-      "time": "23:20",
-      "day": "2026-11-17",
       "category": "일상스토리",
       "badge": "news",
       "badge_label": "트렌드·정보",
