@@ -3,19 +3,31 @@
   "source": "https://rss.blog.naver.com/ofle14.xml",
   "blog_id": "ofle14",
   "blog_title": "생활가전수다방",
-  "generated_at": "2026-12-03T11:51:58+09:00",
-  "generated_at_display": "12.03 11:51",
+  "generated_at": "2026-12-03T13:14:43+09:00",
+  "generated_at_display": "12.03 13:14",
   "today": "2026-12-03",
-  "today_count": 1,
+  "today_count": 2,
   "total_in_feed": 50,
   "latest": {
-    "title": "클로드 양자내성암호 난제 풀이, 미 NSA 보안 업그레이드 권고 이유와 일반인 영향 정리",
-    "url": "https://blog.naver.com/ofle14/224502439549",
+    "title": "주방 음식물처리기 3L 추천, 미닉스 더플렌더 MAX MNFD-200G 크기·필터 유지비·단점 정리",
+    "url": "https://blog.naver.com/ofle14/224502545855",
     "date": "12.03",
-    "time": "11:50",
-    "published": "2026-12-03T11:50:50+09:00"
+    "time": "13:13",
+    "published": "2026-12-03T13:13:44+09:00"
   },
   "posts": [
+    {
+      "title": "주방 음식물처리기 3L 추천, 미닉스 더플렌더 MAX MNFD-200G 크기·필터 유지비·단점 정리",
+      "url": "https://blog.naver.com/ofle14/224502545855",
+      "published": "2026-12-03T13:13:44+09:00",
+      "date": "12.03",
+      "time": "13:13",
+      "day": "2026-12-03",
+      "category": "생활리빙",
+      "badge": "shop",
+      "badge_label": "리빙·가전 추천",
+      "exposure": null
+    },
     {
       "title": "클로드 양자내성암호 난제 풀이, 미 NSA 보안 업그레이드 권고 이유와 일반인 영향 정리",
       "url": "https://blog.naver.com/ofle14/224502439549",
@@ -192,18 +204,6 @@
         "note": "색인 완료 · 누적 조회 3",
         "checked_at": "2026-12-01T22:37:00+09:00"
       }
-    },
-    {
-      "title": "집과 사무실에서는 어떻게? 휴엘레 HH-2413R 온풍기 활용 포인트",
-      "url": "https://blog.naver.com/ofle14/224482577154",
-      "published": "2026-11-18T22:10:16+09:00",
-      "date": "11.18",
-      "time": "22:10",
-      "day": "2026-11-18",
-      "category": "생활리빙",
-      "badge": "shop",
-      "badge_label": "리빙·가전 추천",
-      "exposure": null
     }
   ],
   "exposure_checked_at": "2026-12-02T22:10:00+09:00",
