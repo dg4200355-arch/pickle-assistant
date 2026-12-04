@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>피클 쇼츠 스튜디오</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101217">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #101217;
+    --surface: #181b23;
+    --surface-2: #222632;
+    --border: #2f3444;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #ff4d4f;
+    --accent-2: #ffb020;
+    --ok: #22c55e;
+    --info: #38bdf8;
+    --shadow: 0 10px 28px rgba(0,0,0,0.35);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f4ef;
+      --surface: #ffffff;
+      --surface-2: #ecece5;
+      --border: #dcdcd1;
+      --text: #15181e;
+      --muted: #5a6170;
+      --accent: #e63946;
+      --accent-2: #d97706;
+      --ok: #16a34a;
+      --info: #0284c7;
+      --shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px 12px calc(30px + env(safe-area-inset-bottom));
+  }
+  .slate-bar {
+    height: 8px;
+    border-radius: 6px 6px 0 0;
+    background: repeating-linear-gradient(-55deg, var(--text) 0 14px, var(--accent) 14px 28px);
+  }
+  .header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand-title { font-family: 'Do Hyeon', 'Pretendard', sans-serif; font-size: 19px; white-space: nowrap; }
+  .tc-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--accent-2);
+    white-space: nowrap;
+  }
+  .steps-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .step-tab {
+    padding: 9px 6px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+  .step-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step-pane { display: none; }
+  .step-pane.active { display: block; }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    min-width: 0;
+  }
+  .section-title {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 16px;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  input[type="text"], textarea, select {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  textarea { resize: vertical; min-height: 58px; }
+  .tpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tpl-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .tpl-card.active { border-color: var(--accent); background: rgba(255, 77, 79, 0.12); }
+  .tpl-card strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .tpl-card small { display: block; font-size: 11px; color: var(--muted); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    padding: 7px 10px;
+    font-size: 12.5px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .chip.active { background: var(--info); border-color: var(--info); color: #fff; }
+  .hook-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .hook-btn {
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px dashed var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  button, .btn-link {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  button.primary, .btn-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.ok, .btn-link.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .full-btn { width: 100%; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mini-btn { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+  .cut-list { display: flex; flex-direction: column; gap: 10px; }
+  .cut-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; }
+  .cut-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 6px; }
+  .cut-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--accent-2); }
+  .guard-badge { font-size: 11px; padding: 3px 7px; border-radius: 999px; background: rgba(34, 197, 94, 0.16); color: var(--ok); }
+  .guard-badge.warn { background: rgba(245, 158, 11, 0.18); color: var(--accent-2); }
+  .cut-media-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .thumb {
+    width: 44px; height: 64px; border-radius: 8px; background: #090a0d;
+    border: 1px solid var(--border); flex-shrink: 0; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .file-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 10px; border-radius: 9px; border: 1px dashed var(--border);
+    background: var(--surface); font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  input[type="file"] { display: none; }
+  .cut-meta { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .cut-meta select { width: auto; padding: 6px 8px; font-size: 12px; }
+  .ab-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; max-width: 280px; margin: 0 auto 10px; }
+  .ab-btn { padding: 8px; font-size: 12.5px; border-radius: 10px; }
+  .ab-btn.active { background: var(--info); border-color: var(--info); color: #fff; }
+  .stage-wrap {
+    width: 100%; max-width: 270px; aspect-ratio: 9 / 16;
+    margin: 0 auto 10px;
+    background: #090a0d; border-radius: 16px; overflow: hidden;
+    border: 2px solid var(--border); position: relative;
+    touch-action: pan-y;
+  }
+  canvas#stage { width: 100%; height: 100%; display: block; }
+  .status-msg { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+  .insight-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="slate-bar"></div>
+  <header class="header">
+    <div class="brand">
+      <span style="font-size:21px;">🎬</span>
+      <span class="brand-title">피클 쇼츠 스튜디오</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button type="button" class="mini-btn" id="btnInstallPwa" style="display:none;background:var(--accent);color:#fff;border-color:var(--accent);">📲 앱 설치</button>
+      <span class="tc-badge" id="totalTc">00:16 · 9:16</span>
+    </div>
+  </header>
+
+  <nav class="steps-nav">
+    <button type="button" class="step-tab active" data-step="1">1. 템플릿·목소리</button>
+    <button type="button" class="step-tab" data-step="2">2. 컷·자막 편집</button>
+    <button type="button" class="step-tab" data-step="3">3. 미리보기·완성</button>
+  </nav>
+
+  <!-- STEP 1 -->
+  <section class="step-pane active" id="step-1">
+    <div class="panel">
+      <h2 class="section-title"><span>🎯 인기 쇼츠 템플릿 (6종)</span></h2>
+      <div class="tpl-grid" id="tplGrid">
+        <button type="button" class="tpl-card" data-tpl="hook">
+          <strong>🔥 후킹·꿀팁</strong>
+          <small>시안+노랑 · 외곽선 자막</small>
+        </button>
+        <button type="button" class="tpl-card" data-tpl="news">
+          <strong>📰 속보·이슈</strong>
+          <small>빨간 포인트 · 빠른 전개</small>
+        </button>
+        <button type="button" class="tpl-card" data-tpl="meme">
+          <strong>😂 밈·유쾌</strong>
+          <small>큰 둥근체 · 코믹 강조</small>
+        </button>
+        <button type="button" class="tpl-card" data-tpl="review">
+          <strong>🛍️ 리뷰·가성비</strong>
+          <small>노랑+화이트 · 장점 강조</small>
+        </button>
+        <button type="button" class="tpl-card" data-tpl="rank">
+          <strong>📊 랭킹·TOP3</strong>
+          <small>순위 뱃지 · 시선 집중</small>
+        </button>
+        <button type="button" class="tpl-card" data-tpl="warm">
+          <strong>🌿 브이로그·감성</strong>
+          <small>크림톤 · 부드러운 호흡</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title"><span>🎙️ AI 성우 목소리 & 효과음</span></h2>
+      <div class="field">
+        <label>목소리 선택 (실제 AI 성우 음성)</label>
+        <div class="chips" id="voiceChips">
+          <button type="button" class="chip" data-voice="sunhi">👩 선히 (밝은 여성)</button>
+          <button type="button" class="chip" data-voice="injoon">👨 인준 (신뢰 남성)</button>
+          <button type="button" class="chip" data-voice="hyunsu">🧑 현수 (친근 남성)</button>
+          <button type="button" class="chip" data-voice="fast">⚡ 하이텐션 (빠른 톤)</button>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label>전환 효과음 (말소리 안 가리는 적당한 볼륨)</label>
+        <div class="chips" id="sfxChips">
+          <button type="button" class="chip" data-sfx="comic">🚗 빵빵! 경적·코믹</button>
+          <button type="button" class="chip" data-sfx="pop">🫧 뿅! 귀여운 팝</button>
+          <button type="button" class="chip" data-sfx="whoosh">💨 휙! 깔끔 전환</button>
+          <button type="button" class="chip" data-sfx="none">🔇 효과음 끄기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title"><span>🪝 주제 & 이미지 갯수 (최대 1분)</span></h2>
+      <div class="field">
+        <label for="projectTitle">상단 제목 (유튜브 쇼츠 1초 시선 고정)</label>
+        <input type="text" id="projectTitle" placeholder="예: 보일러 끄지 마세요! 난방비 반토막 내는 3가지">
+      </div>
+      <div class="field">
+        <label>이미지(컷) 갯수 선택 — 고른 갯수에 맞춰 대본·자막을 짜드려요</label>
+        <div class="chips" id="countChips">
+          <button type="button" class="chip" data-count="5">🖼️ 5컷 (약 25초)</button>
+          <button type="button" class="chip" data-count="8">🖼️ 8컷 (약 45초)</button>
+          <button type="button" class="chip" data-count="10">🖼️ 10컷 (최대 1분)</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>제목 스타일 바로 바꾸기</label>
+        <div class="hook-list" id="hookList"></div>
+      </div>
+      <div class="row-2">
+        <a class="btn-link" href="prompt:피클 쇼츠 스튜디오에 적은 주제, 템플릿, 고른 이미지 갯수에 맞춰서 대본과 새 이미지·자막까지 채워 줘.">✨ AI로 대본+이미지 생성</a>
+        <button type="button" class="primary" id="toStep2">다음: 컷 편집 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step-pane" id="step-2">
+    <div class="panel">
+      <h2 class="section-title">
+        <span>🎞️ 컷별 자막·효과 편집</span>
+        <button type="button" class="mini-btn" id="btnAddCut">+ 컷 추가</button>
+      </h2>
+      <div class="insight-box" id="retentionGuard">이탈 예측 점검 중...</div>
+      <div class="cut-list" id="cutList"></div>
+      <div class="row-2" style="margin-top:12px;">
+        <button type="button" id="backStep1">← 이전</button>
+        <button type="button" class="primary" id="toStep3">다음: 미리보기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step-pane" id="step-3">
+    <div class="panel">
+      <h2 class="section-title"><span>⚡ A/B 비교 (좌우 스와이프)</span></h2>
+      <div class="ab-bar">
+        <button type="button" class="ab-btn active" data-ab="A">A안 · 선택한 템플릿</button>
+        <button type="button" class="ab-btn" data-ab="B">B안 · 속보·강조형</button>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="stage" width="540" height="960"></canvas>
+      </div>
+
+      <div class="row-2" style="margin-bottom:8px;">
+        <button type="button" id="btnPreview">▶ 미리보기 재생</button>
+        <button type="button" id="backStep2">← 컷 수정하기</button>
+      </div>
+
+      <button type="button" class="primary full-btn" id="btnExportPhone" style="background:var(--ok);">📥 내 폰에 영상 바로 저장하기</button>
+      <button type="button" class="full-btn" id="btnCopyForPickle" style="margin-top:8px;">📋 설정·대본 복사해서 피클에게 보내기</button>
+
+      <div class="status-msg" id="statusMsg">고르신 설정대로 폰에서 바로 영상을 저장하거나, 대본을 복사해 피클에게 보낼 수 있어요!</div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  const DEFAULT_TITLE = "보일러 끄지 마세요! 난방비 반토막 내는 3가지";
+  const DEFAULT_CUTS = [
+    { caption: "아직도 외출할 때\n보일러 끄고 나가세요?", duration: 3, bg: "#1e293b", img: "cut-1.png", fx: "zoom-in" },
+    { caption: "끄지 말고 외출 모드\n온도 2~3도만 낮추세요!", duration: 3.5, bg: "#0f766e", img: "cut-2.png", fx: "zoom-in" },
+    { caption: "창문 틈새 문풍지·뽁뽁이\n실내 온도 2도 바로 상승!", duration: 3.5, bg: "#1d4ed8", img: "cut-3.png", fx: "zoom-out" },
+    { caption: "가습기 같이 틀어두면\n공기 순환돼서 훨씬 따뜻!", duration: 3.5, bg: "#7c2d12", img: "cut-4.png", fx: "zoom-in" },
+    { caption: "올겨울 난방비 반토막!\n저장해 두고 꼭 써먹으세요!", duration: 2.5, bg: "#312e81", img: "cut-5.png", fx: "static" }
+  ];
+
+  const TPL_CONFIG = {
+    hook:   { badge: "🔥 꿀팁", badgeBg: "#0d9488", titleFont: "700 21px 'Do Hyeon', sans-serif", subFont: "700 22px 'Pretendard', sans-serif", titleColor: "#5eead4", hiColor: "#ffe600" },
+    news:   { badge: "🚨 속보", badgeBg: "#dc2626", titleFont: "700 21px 'Black Han Sans', 'Do Hyeon', sans-serif", subFont: "700 22px 'Pretendard', sans-serif", titleColor: "#ff6b6b", hiColor: "#ffe600" },
+    meme:   { badge: "😂 유쾌", badgeBg: "#db2777", titleFont: "700 22px 'Jua', sans-serif", subFont: "700 23px 'Jua', 'Pretendard', sans-serif", titleColor: "#ffe600", hiColor: "#ff7eb6" },
+    review: { badge: "🛍️ 리뷰", badgeBg: "#d97706", titleFont: "700 21px 'Do Hyeon', sans-serif", subFont: "700 22px 'Pretendard', sans-serif", titleColor: "#fbbf24", hiColor: "#38bdf8" },
+    rank:   { badge: "🏆 TOP",  badgeBg: "#0284c7", titleFont: "700 21px 'Do Hyeon', sans-serif", subFont: "700 22px 'Pretendard', sans-serif", titleColor: "#38bdf8", hiColor: "#ffe600" },
+    warm:   { badge: "🌿 감성", badgeBg: "#65a30d", titleFont: "700 20px 'Jua', sans-serif", subFont: "600 21px 'Hahmlet', sans-serif", titleColor: "#fef3c7", hiColor: "#fcd34d" }
+  };
+
+  function loadKey(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (_) { return fb; } }
+  function saveKey(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+
+  let projectTitle = loadKey("shorts_title", DEFAULT_TITLE);
+  let tplKey = loadKey("shorts_tpl", "hook");
+  if (!TPL_CONFIG[tplKey]) tplKey = "hook";
+  let voiceKey = loadKey("shorts_voice", "sunhi");
+  let sfxKey = loadKey("shorts_sfx", "comic");
+  let cutCount = Number(loadKey("shorts_cut_count", "5")) || 5;
+  let abMode = loadKey("shorts_ab", "A");
+  if (abMode !== "A" && abMode !== "B") abMode = "A";
+
+  let cuts = [];
+  try {
+    const raw = localStorage.getItem("shorts_cuts");
+    cuts = raw ? JSON.parse(raw) : DEFAULT_CUTS.map(c => ({ ...c }));
+    if (!Array.isArray(cuts) || cuts.length === 0) cuts = DEFAULT_CUTS.map(c => ({ ...c }));
+  } catch (_) {
+    cuts = DEFAULT_CUTS.map(c => ({ ...c }));
+  }
+
+  const cutImages = {};
+  let isPlaying = false, timerId = null;
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const titleInput = document.getElementById("projectTitle");
+  const cutListEl = document.getElementById("cutList");
+  const totalTcEl = document.getElementById("totalTc");
+  const guardEl = document.getElementById("retentionGuard");
+  const statusEl = document.getElementById("statusMsg");
+
+  function switchStep(step) {
+    document.querySelectorAll(".step-tab").forEach(b => b.classList.toggle("active", b.dataset.step === String(step)));
+    document.querySelectorAll(".step-pane").forEach(p => p.classList.toggle("active", p.id === `step-${step}`));
+    if (String(step) === "3" && !isPlaying) drawFrame(0, 0);
+  }
+  document.querySelectorAll(".step-tab").forEach(b => b.addEventListener("click", () => switchStep(b.dataset.step)));
+  document.getElementById("toStep2").addEventListener("click", () => switchStep(2));
+  document.getElementById("backStep1").addEventListener("click", () => switchStep(1));
+  document.getElementById("toStep3").addEventListener("click", () => switchStep(3));
+  document.getElementById("backStep2").addEventListener("click", () => switchStep(2));
+
+  function syncUI() {
+    document.querySelectorAll("#tplGrid .tpl-card").forEach(c => c.classList.toggle("active", c.dataset.tpl === tplKey));
+    document.querySelectorAll("#voiceChips .chip").forEach(c => c.classList.toggle("active", c.dataset.voice === voiceKey));
+    document.querySelectorAll("#sfxChips .chip").forEach(c => c.classList.toggle("active", c.dataset.sfx === sfxKey));
+    document.querySelectorAll("#countChips .chip").forEach(c => c.classList.toggle("active", Number(c.dataset.count) === cutCount));
+    document.querySelectorAll(".ab-btn").forEach(b => b.classList.toggle("active", b.dataset.ab === abMode));
+  }
+  document.getElementById("countChips").addEventListener("click", (e) => {
+    const c = e.target.closest(".chip");
+    if (!c) return;
+    cutCount = Number(c.dataset.count) || 5;
+    saveKey("shorts_cut_count", String(cutCount));
+    while (cuts.length < cutCount) {
+      cuts.push({ caption: `컷 #${cuts.length + 1} 자막을 채워 주세요`, duration: cutCount >= 10 ? 5 : 4, bg: "#1e293b", fx: "zoom-in" });
+    }
+    if (cuts.length > cutCount) {
+      cuts = cuts.slice(0, cutCount);
+    }
+    saveCuts();
+    renderCuts();
+    syncUI();
+  });
+  document.getElementById("tplGrid").addEventListener("click", (e) => {
+    const c = e.target.closest(".tpl-card");
+    if (!c) return;
+    tplKey = c.dataset.tpl;
+    saveKey("shorts_tpl", tplKey);
+    syncUI();
+  });
+  document.getElementById("voiceChips").addEventListener("click", (e) => {
+    const c = e.target.closest(".chip");
+    if (!c) return;
+    voiceKey = c.dataset.voice;
+    saveKey("shorts_voice", voiceKey);
+    syncUI();
+  });
+  document.getElementById("sfxChips").addEventListener("click", (e) => {
+    const c = e.target.closest(".chip");
+    if (!c) return;
+    sfxKey = c.dataset.sfx;
+    saveKey("shorts_sfx", sfxKey);
+    syncUI();
+  });
+  document.querySelectorAll(".ab-btn").forEach(b => b.addEventListener("click", () => {
+    abMode = b.dataset.ab;
+    saveKey("shorts_ab", abMode);
+    syncUI();
+    if (!isPlaying) drawFrame(0, 0);
+  }));
+  syncUI();
+
+  function renderHooks() {
+    const base = (projectTitle || "이 꿀팁").replace(/[!?.]/g, "").slice(0, 18);
+    const hooks = [
+      `절대 놓치지 마세요! ${base} 핵심 3가지`,
+      `아직도 모르셨나요? ${base} 10초 정리`,
+      `이거 하나 바꿨더니 결과 확 달라졌습니다`
+    ];
+    const el = document.getElementById("hookList");
+    el.innerHTML = "";
+    hooks.forEach(h => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "hook-btn";
+      b.textContent = "🪝 " + h;
+      b.addEventListener("click", () => {
+        projectTitle = h;
+        titleInput.value = h;
+        saveKey("shorts_title", h);
+      });
+      el.appendChild(b);
+    });
+  }
+  titleInput.value = projectTitle;
+  titleInput.addEventListener("input", () => {
+    projectTitle = titleInput.value;
+    saveKey("shorts_title", projectTitle);
+  });
+  renderHooks();
+
+  function preloadCutImages() {
+    cuts.forEach((cut, idx) => {
+      if (cut.img && !cutImages[idx]) {
+        const img = new Image();
+        img.onload = () => {
+          cutImages[idx] = img;
+          renderCuts();
+          if (!isPlaying) drawFrame(0, 0);
+        };
+        img.src = cut.img;
+      }
+    });
+  }
+
+  function updateGuard() {
+    const firstDur = Number(cuts[0]?.duration) || 3;
+    const totalSec = cuts.reduce((s, c) => s + (Number(c.duration) || 3), 0);
+    const longLines = cuts.filter(c => (c.caption || "").split("\n").some(l => l.length > 15)).length;
+    const issues = [];
+    if (firstDur > 3) issues.push("1컷이 3초를 넘어 초반 이탈 위험이 있어요");
+    if (longLines > 0) issues.push(`${longLines}개 컷의 자막이 한 줄 15자를 넘어요`);
+    guardEl.innerHTML = issues.length === 0
+      ? `✅ <strong>시청 유지율 양호</strong> · 첫 컷 ${firstDur}초 훅, 자막 길이 딱 좋아요`
+      : `⚠️ <strong>체크:</strong> ${issues.join(" / ")}`;
+    const sec = Math.round(totalSec);
+    totalTcEl.textContent = `${String(Math.floor(sec / 60)).padStart(2,"0")}:${String(sec % 60).padStart(2,"0")} · 9:16`;
+  }
+
+  function saveCuts() {
+    const clean = cuts.map(c => ({
+      caption: c.caption || "",
+      duration: Number(c.duration) || 3,
+      bg: c.bg || "#1f2937",
+      fx: c.fx || "zoom-in",
+      ...(c.img ? { img: c.img } : {})
+    }));
+    saveKey("shorts_cuts", JSON.stringify(clean));
+    updateGuard();
+  }
+
+  function renderCuts() {
+    cutListEl.innerHTML = "";
+    cuts.forEach((cut, idx) => {
+      const tooLong = (cut.caption || "").split("\n").some(l => l.length > 15);
+      const card = document.createElement("div");
+      card.className = "cut-card";
+      card.innerHTML = `
+        <div class="cut-head">
+          <span class="cut-num">CUT #${idx + 1}</span>
+          <span class="guard-badge ${tooLong ? "warn" : ""}">${tooLong ? "글자 15자 초과" : "가독성 좋음"}</span>
+          <div>${cuts.length > 1 ? `<button type="button" class="mini-btn" data-act="del" data-idx="${idx}">삭제</button>` : ""}</div>
+        </div>
+        <div class="cut-media-row">
+          <div class="thumb" id="thumb-${idx}">${cutImages[idx] ? "" : "배경색"}</div>
+          <label class="file-label" for="img-${idx}">🖼️ 사진 바꾸기</label>
+          <input type="file" id="img-${idx}" accept="image/*" data-idx="${idx}">
+        </div>
+        <textarea data-idx="${idx}">${cut.caption || ""}</textarea>
+        <div class="cut-meta">
+          <select data-kind="dur" data-idx="${idx}">
+            <option value="2" ${cut.duration == 2 ? "selected" : ""}>2초</option>
+            <option value="2.5" ${cut.duration == 2.5 ? "selected" : ""}>2.5초</option>
+            <option value="3" ${cut.duration == 3 ? "selected" : ""}>3초</option>
+            <option value="3.5" ${cut.duration == 3.5 ? "selected" : ""}>3.5초</option>
+            <option value="4" ${cut.duration == 4 ? "selected" : ""}>4초</option>
+            <option value="5" ${cut.duration == 5 ? "selected" : ""}>5초</option>
+            <option value="6" ${cut.duration == 6 ? "selected" : ""}>6초</option>
+          </select>
+          <select data-kind="fx" data-idx="${idx}">
+            <option value="zoom-in" ${(cut.fx || "zoom-in") === "zoom-in" ? "selected" : ""}>효과: 줌인</option>
+            <option value="zoom-out" ${cut.fx === "zoom-out" ? "selected" : ""}>효과: 줌아웃</option>
+            <option value="pan-right" ${cut.fx === "pan-right" ? "selected" : ""}>효과: 우측 이동</option>
+            <option value="pan-left" ${cut.fx === "pan-left" ? "selected" : ""}>효과: 좌측 이동</option>
+            <option value="static" ${cut.fx === "static" ? "selected" : ""}>효과: 정지</option>
+          </select>
+        </div>
+      `;
+      if (cutImages[idx]) {
+        const img = document.createElement("img");
+        img.src = cutImages[idx].src;
+        card.querySelector(`#thumb-${idx}`).appendChild(img);
+      } else {
+        card.querySelector(`#thumb-${idx}`).style.background = cut.bg || "#1f2937";
+      }
+      cutListEl.appendChild(card);
+    });
+    updateGuard();
+  }
+
+  cutListEl.addEventListener("input", (e) => {
+    if (e.target.tagName === "TEXTAREA") {
+      cuts[Number(e.target.dataset.idx)].caption = e.target.value;
+      saveCuts();
+    }
+  });
+  cutListEl.addEventListener("change", (e) => {
+    const idx = Number(e.target.dataset.idx);
+    if (e.target.tagName === "SELECT") {
+      if (e.target.dataset.kind === "dur") cuts[idx].duration = Number(e.target.value);
+      else cuts[idx].fx = e.target.value;
+      saveCuts();
+    } else if (e.target.type === "file") {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => { cutImages[idx] = img; delete cuts[idx].img; saveCuts(); renderCuts(); };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(f);
+    }
+  });
+  cutListEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-act='del']");
+    if (!btn || cuts.length <= 1) return;
+    const idx = Number(btn.dataset.idx);
+    cuts.splice(idx, 1);
+    delete cutImages[idx];
+    saveCuts();
+    renderCuts();
+  });
+  document.getElementById("btnAddCut").addEventListener("click", () => {
+    cuts.push({ caption: "새 컷 자막을 적어 주세요", duration: 3, bg: "#1e3a8a", fx: "zoom-in" });
+    saveCuts();
+    renderCuts();
+  });
+
+  let touchX = null;
+  document.getElementById("stageWrap").addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.getElementById("stageWrap").addEventListener("touchend", (e) => {
+    if (touchX === null) return;
+    if (Math.abs(e.changedTouches[0].clientX - touchX) > 40) {
+      abMode = abMode === "A" ? "B" : "A";
+      saveKey("shorts_ab", abMode);
+      syncUI();
+      if (!isPlaying) drawFrame(0, 0);
+    }
+    touchX = null;
+  });
+
+  function wrapLines(text, maxWidth) {
+    const lines = [];
+    (text || "").split("\n").forEach(p => {
+      if (!p.trim()) { lines.push(""); return; }
+      let cur = "";
+      for (const ch of p) {
+        if (ctx.measureText(cur + ch).width > maxWidth && cur) { lines.push(cur); cur = ch; }
+        else cur += ch;
+      }
+      if (cur) lines.push(cur);
+    });
+    return lines;
+  }
+
+  function drawFrame(cutIdx, progress) {
+    const W = canvas.width, H = canvas.height;
+    const cut = cuts[cutIdx] || cuts[0];
+    const theme = abMode === "A" ? TPL_CONFIG[tplKey] : TPL_CONFIG.news;
+
+    ctx.fillStyle = cut.bg || "#111827";
+    ctx.fillRect(0, 0, W, H);
+
+    const img = cutImages[cutIdx];
+    if (img) {
+      const fx = cut.fx || "zoom-in";
+      let zoom = 1;
+      let ox = 0;
+      if (fx === "zoom-in") zoom = 1 + progress * 0.08;
+      else if (fx === "zoom-out") zoom = 1.08 - progress * 0.08;
+      else if (fx === "pan-right") { zoom = 1.1; ox = (0.5 - progress) * 0.08 * W; }
+      else if (fx === "pan-left") { zoom = 1.1; ox = (progress - 0.5) * 0.08 * W; }
+      const ir = img.width / img.height, sr = W / H;
+      let dw, dh;
+      if (ir > sr) { dh = H * zoom; dw = dh * ir; } else { dw = W * zoom; dh = dw / ir; }
+      ctx.drawImage(img, (W - dw) / 2 + ox, (H - dh) / 2, dw, dh);
+    }
+
+    const vig = ctx.createLinearGradient(0, H * 0.52, 0, H);
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(1, "rgba(0,0,0,0.68)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, H * 0.52, W, H * 0.48);
+
+    // Pro YouTuber top progress bar + category badge + cut counter
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    ctx.fillRect(0, 0, W, 6);
+    const totalAll = cuts.reduce((s, c) => s + (Number(c.duration) || 3), 0) || 1;
+    const prevDur = cuts.slice(0, cutIdx).reduce((s, c) => s + (Number(c.duration) || 3), 0);
+    const curDur = Number(cut.duration) || 3;
+    const totalProg = Math.min(1, (prevDur + curDur * progress) / totalAll);
+    ctx.fillStyle = theme.hiColor;
+    ctx.fillRect(0, 0, W * totalProg, 6);
+
+    // Top badge & cut number
+    ctx.font = "700 13px 'Pretendard', sans-serif";
+    const badgeTxt = theme.badge;
+    const bw = ctx.measureText(badgeTxt).width + 20;
+    ctx.fillStyle = theme.badgeBg;
+    ctx.beginPath(); ctx.roundRect(18, 22, bw, 26, 13); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(badgeTxt, 18 + bw / 2, 35);
+
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.beginPath(); ctx.roundRect(W - 76, 22, 58, 26, 13); ctx.fill();
+    ctx.fillStyle = "#f3f4f6";
+    ctx.font = "700 12px 'JetBrains Mono', monospace";
+    ctx.fillText(`${String(cutIdx + 1).padStart(2, "0")}/${String(cuts.length).padStart(2, "0")}`, W - 47, 35);
+
+    // Clean outline title (compact pro YouTuber proportion)
+    if (projectTitle && projectTitle.trim()) {
+      ctx.font = theme.titleFont;
+      const tLines = wrapLines(projectTitle.trim(), W - 76).slice(0, 2);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      tLines.forEach((line, i) => {
+        const y = 78 + i * 28;
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "rgba(0,0,0,0.95)";
+        ctx.strokeText(line, W / 2, y);
+        ctx.fillStyle = i === 0 ? "#ffffff" : theme.titleColor;
+        ctx.fillText(line, W / 2, y);
+      });
+    }
+
+    // Compact outline subtitles in lower safe zone
+    if (cut.caption && cut.caption.trim()) {
+      ctx.font = theme.subFont;
+      const sLines = wrapLines(cut.caption.trim(), W - 96);
+      const lineH = 30, totalH = sLines.length * lineH, startY = H - 140 - totalH;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      sLines.forEach((line, i) => {
+        const y = startY + i * lineH;
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "rgba(0,0,0,0.95)";
+        ctx.strokeText(line, W / 2, y);
+        ctx.fillStyle = i === 0 ? theme.hiColor : "#ffffff";
+        ctx.fillText(line, W / 2, y);
+      });
+    }
+  }
+
+  function stopPlayback() {
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+    isPlaying = false;
+    document.getElementById("btnPreview").textContent = "▶ 미리보기 재생";
+  }
+
+  document.getElementById("btnPreview").addEventListener("click", () => {
+    if (isPlaying) { stopPlayback(); statusEl.textContent = "미리보기를 멈췄어요."; return; }
+    isPlaying = true;
+    document.getElementById("btnPreview").textContent = "⏹ 멈추기";
+    statusEl.textContent = `${abMode}안 미리보기 재생 중... (좌우 스와이프로 전환 가능)`;
+    const start = Date.now();
+    const total = cuts.reduce((s, c) => s + (Number(c.duration) || 3) * 1000, 0);
+    timerId = setInterval(() => {
+      const elapsed = Date.now() - start;
+      if (elapsed >= total) { stopPlayback(); drawFrame(cuts.length - 1, 1); statusEl.textContent = "미리보기 완료!"; return; }
+      let acc = 0, idx = 0, prog = 0;
+      for (let i = 0; i < cuts.length; i++) {
+        const d = (Number(cuts[i].duration) || 3) * 1000;
+        if (elapsed < acc + d) { idx = i; prog = (elapsed - acc) / d; break; }
+        acc += d;
+      }
+      drawFrame(idx, prog);
+    }, 33);
+  });
+
+  preloadCutImages();
+  renderCuts();
+  drawFrame(0, 0);
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("btnInstallPwa");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = "inline-block";
+  });
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.style.display = "none";
+  });
+
+  document.getElementById("btnCopyForPickle").addEventListener("click", async () => {
+    const summary = `[피클 쇼츠 스튜디오]\n제목: ${projectTitle}\n템플릿: ${tplKey} | 목소리: ${voiceKey} | 효과음: ${sfxKey} | 컷수: ${cuts.length}\n` +
+      cuts.map((c, i) => `${i+1}. (${c.duration}초) ${c.caption.replace(/\n/g, " / ")}`).join("\n");
+    try {
+      await navigator.clipboard.writeText(summary);
+      statusEl.textContent = "✅ 설정과 대본이 복사됐어요! 피클 채팅방에 붙여넣기 하세요.";
+    } catch (_) {
+      statusEl.textContent = "복사가 지원되지 않는 브라우저예요.";
+    }
+  });
+
+  document.getElementById("btnExportPhone").addEventListener("click", () => {
+    if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+      statusEl.textContent = "이 브라우저는 직접 영상 저장을 지원하지 않아요. 위 복사 버튼으로 피클에게 맡겨 주세요!";
+      return;
+    }
+    if (isPlaying) stopPlayback();
+    const stream = canvas.captureStream(24);
+    const mime = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
+    const rec = new MediaRecorder(stream, { mimeType: mime });
+    const chunks = [];
+    rec.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
+    rec.onstop = () => {
+      const blob = new Blob(chunks, { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pickle-shorts-${Date.now()}.${mime.includes("mp4") ? "mp4" : "webm"}`;
+      a.click();
+      statusEl.textContent = "✅ 영상 파일이 저장됐어요!";
+    };
+    rec.start();
+    statusEl.textContent = "⏳ 휴대폰에서 영상 렌더링 중... 끝나면 자동 저장돼요!";
+    const start = Date.now();
+    const total = cuts.reduce((s, c) => s + (Number(c.duration) || 3) * 1000, 0);
+    const recTimer = setInterval(() => {
+      const elapsed = Date.now() - start;
+      if (elapsed >= total) {
+        clearInterval(recTimer);
+        drawFrame(cuts.length - 1, 1);
+        rec.stop();
+        return;
+      }
+      let acc = 0, idx = 0, prog = 0;
+      for (let i = 0; i < cuts.length; i++) {
+        const d = (Number(cuts[i].duration) || 3) * 1000;
+        if (elapsed < acc + d) { idx = i; prog = (elapsed - acc) / d; break; }
+        acc += d;
+      }
+      drawFrame(idx, prog);
+    }, 41);
+  });
+})();
+</script>
+</body>
+</html>
