@@ -287,11 +287,13 @@
         </div>
       </div>
       <div class="field" style="margin-bottom:0;">
-        <label>전환 효과음 (말소리 안 가리는 적당한 볼륨)</label>
+        <label>화면 전환 & 밈 효과음 (목소리 안 가리는 믹싱)</label>
         <div class="chips" id="sfxChips">
-          <button type="button" class="chip" data-sfx="comic">🚗 빵빵! 경적·코믹</button>
-          <button type="button" class="chip" data-sfx="pop">🫧 뿅! 귀여운 팝</button>
-          <button type="button" class="chip" data-sfx="whoosh">💨 휙! 깔끔 전환</button>
+          <button type="button" class="chip" data-sfx="pro_mix">🎛️ 유튜브 풀팩 (전환+밈)</button>
+          <button type="button" class="chip" data-sfx="whoosh">💨 휙+찰칵 (전환)</button>
+          <button type="button" class="chip" data-sfx="meme_boom">💥 두둥+띠로리 (밈)</button>
+          <button type="button" class="chip" data-sfx="comic">🚗 빵빵! 코믹</button>
+          <button type="button" class="chip" data-sfx="pop">🫧 뿅+띵동</button>
           <button type="button" class="chip" data-sfx="none">🔇 효과음 끄기</button>
         </div>
       </div>
@@ -510,6 +512,22 @@
   });
   renderHooks();
 
+  const MEME_LIST = [
+    { id: "", label: "밈: 없음" },
+    { id: "meme-shock.png", label: "밈: 😱 충격 햄찌" },
+    { id: "meme-alarm.png", label: "밈: 🚨 경고 사이렌" },
+    { id: "meme-money_fly.png", label: "밈: 💸 돈 날림" },
+    { id: "meme-fail.png", label: "밈: 😭 오열 냥이" },
+    { id: "meme-thumbs.png", label: "밈: 👍 갓벽 엄지" }
+  ];
+  const memeCache = {};
+  MEME_LIST.forEach((m) => {
+    if (!m.id) return;
+    const im = new Image();
+    im.src = m.id;
+    memeCache[m.id] = im;
+  });
+
   function preloadCutImages() {
     cuts.forEach((cut, idx) => {
       if (cut.img && !cutImages[idx]) {
@@ -693,6 +711,25 @@
     vig.addColorStop(1, "rgba(0,0,0,0.68)");
     ctx.fillStyle = vig;
     ctx.fillRect(0, H * 0.52, W, H * 0.48);
+
+    // Meme sticker bounce overlay
+    const mImg = cut.meme && memeCache[cut.meme];
+    if (mImg && mImg.complete && mImg.naturalWidth > 0) {
+      const pop = Math.min(1, progress / 0.14);
+      const bounce = pop < 0.7 ? (pop / 0.7) * 1.12 : 1.12 - ((pop - 0.7) / 0.3) * 0.12;
+      const sz = 116 * bounce;
+      const cx = W - 82, cy = 228;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, sz / 2 + 4, 0, Math.PI * 2);
+      ctx.fillStyle = "#facc15";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx, cy, sz / 2, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(mImg, cx - sz / 2, cy - sz / 2, sz, sz);
+      ctx.restore();
+    }
 
     // Pro YouTuber top progress bar + category badge + cut counter
     ctx.fillStyle = "rgba(0,0,0,0.45)";
