@@ -316,7 +316,7 @@
         <div class="hook-list" id="hookList"></div>
       </div>
       <div class="row-2">
-        <a class="btn-link" href="prompt:피클 쇼츠 스튜디오에 적은 주제, 템플릿, 고른 이미지 갯수에 맞춰서 대본과 새 이미지·자막까지 채워 줘.">✨ AI로 대본+이미지 생성</a>
+        <button type="button" id="btnGenCopy" style="background:var(--surface-2);border:1px solid var(--info);color:var(--info);">✨ 대본 요청 복사</button>
         <button type="button" class="primary" id="toStep2">다음: 컷 편집 →</button>
       </div>
     </div>
@@ -366,13 +366,16 @@
 
 <script>
 (function() {
-  const DEFAULT_TITLE = "보일러 끄지 마세요! 난방비 반토막 내는 3가지";
+  const DEFAULT_TITLE = "코인할때 이것 사면 패가망신 합니다";
   const DEFAULT_CUTS = [
-    { caption: "아직도 외출할 때\n보일러 끄고 나가세요?", duration: 3, bg: "#1e293b", img: "cut-1.png", fx: "zoom-in" },
-    { caption: "끄지 말고 외출 모드\n온도 2~3도만 낮추세요!", duration: 3.5, bg: "#0f766e", img: "cut-2.png", fx: "zoom-in" },
-    { caption: "창문 틈새 문풍지·뽁뽁이\n실내 온도 2도 바로 상승!", duration: 3.5, bg: "#1d4ed8", img: "cut-3.png", fx: "zoom-out" },
-    { caption: "가습기 같이 틀어두면\n공기 순환돼서 훨씬 따뜻!", duration: 3.5, bg: "#7c2d12", img: "cut-4.png", fx: "zoom-in" },
-    { caption: "올겨울 난방비 반토막!\n저장해 두고 꼭 써먹으세요!", duration: 2.5, bg: "#312e81", img: "cut-5.png", fx: "static" }
+    { caption: "코인할 때 '이것' 사면\n진짜 패가망신 합니다!", duration: 5, bg: "#1e293b", img: "cut-1.png", fx: "zoom-in" },
+    { caption: "1. 갑자기 100% 급등한\n세력 잡코인 추격 매수", duration: 5, bg: "#7c2d12", img: "cut-2.png", fx: "pan-right" },
+    { caption: "내가 들어가자마자 고점!\n설거지 당하기 딱 좋아요", duration: 5, bg: "#991b1b", img: "cut-3.png", fx: "zoom-out" },
+    { caption: "2. 유의종목·상장폐지\n경고 뜬 코인 저점 줍기", duration: 5, bg: "#7c2d12", img: "cut-4.png", fx: "pan-left" },
+    { caption: "싸 보인다고 들어갔다가\n휴지조각 되는 거 한순간!", duration: 5, bg: "#312e81", img: "cut-5.png", fx: "zoom-in" },
+    { caption: "3. '무조건 오른다'는\n리딩방·사기 밈코인 몰빵", duration: 5, bg: "#1e293b", img: "cut-6.png", fx: "pan-right" },
+    { caption: "원금 한 번 날리면\n복구하는 데 10배 더 걸려요", duration: 5, bg: "#0f766e", img: "cut-7.png", fx: "zoom-out" },
+    { caption: "모르는 코인은 패스!\n내 시드 지키는 게 1등입니다", duration: 5, bg: "#1d4ed8", img: "cut-8.png", fx: "zoom-in" }
   ];
 
   const TPL_CONFIG = {
@@ -390,9 +393,9 @@
   let projectTitle = loadKey("shorts_title", DEFAULT_TITLE);
   let tplKey = loadKey("shorts_tpl", "hook");
   if (!TPL_CONFIG[tplKey]) tplKey = "hook";
-  let voiceKey = loadKey("shorts_voice", "sunhi");
+  let voiceKey = loadKey("shorts_voice", "fast");
   let sfxKey = loadKey("shorts_sfx", "comic");
-  let cutCount = Number(loadKey("shorts_cut_count", "5")) || 5;
+  let cutCount = Number(loadKey("shorts_cut_count", "8")) || 8;
   let abMode = loadKey("shorts_ab", "A");
   if (abMode !== "A" && abMode !== "B") abMode = "A";
 
@@ -798,6 +801,17 @@
     await deferredPrompt.userChoice;
     deferredPrompt = null;
     installBtn.style.display = "none";
+  });
+
+  document.getElementById("btnGenCopy").addEventListener("click", async () => {
+    const req = `쇼츠 대본+이미지 생성 요청\n주제: ${projectTitle}\n템플릿: ${tplKey}\n컷 수: ${cutCount}컷`;
+    try {
+      await navigator.clipboard.writeText(req);
+      statusEl.textContent = "✅ 요청 문구가 복사됐어요! 피클 채팅방에 붙여넣기 하시면 제가 바로 만들어 드려요.";
+      switchStep(3);
+    } catch (_) {
+      statusEl.textContent = "피클 앱 채팅방에서 요청해 주세요!";
+    }
   });
 
   document.getElementById("btnCopyForPickle").addEventListener("click", async () => {
