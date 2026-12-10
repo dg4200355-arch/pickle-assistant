@@ -3,19 +3,43 @@
   "source": "https://rss.blog.naver.com/ofle14.xml",
   "blog_id": "ofle14",
   "blog_title": "생활가전수다방",
-  "generated_at": "2026-12-09T09:35:17+09:00",
-  "generated_at_display": "12.09 09:35",
-  "today": "2026-12-09",
-  "today_count": 0,
+  "generated_at": "2026-12-10T09:31:51+09:00",
+  "generated_at_display": "12.10 09:31",
+  "today": "2026-12-10",
+  "today_count": 2,
   "total_in_feed": 50,
   "latest": {
-    "title": "2026 유성온천 크리스마스축제, 유림공원 일정·입장료·주차 팁",
-    "url": "https://blog.naver.com/ofle14/224504861320",
-    "date": "12.05",
-    "time": "10:34",
-    "published": "2026-12-05T10:34:23+09:00"
+    "title": "대법원장 탄핵소추안 발의, 41년 만에 다시…6가지 사유와 남은 절차",
+    "url": "https://blog.naver.com/ofle14/224510592359",
+    "date": "12.10",
+    "time": "02:01",
+    "published": "2026-12-10T02:01:57+09:00"
   },
   "posts": [
+    {
+      "title": "대법원장 탄핵소추안 발의, 41년 만에 다시…6가지 사유와 남은 절차",
+      "url": "https://blog.naver.com/ofle14/224510592359",
+      "published": "2026-12-10T02:01:57+09:00",
+      "date": "12.10",
+      "time": "02:01",
+      "day": "2026-12-10",
+      "category": "일상스토리",
+      "badge": "news",
+      "badge_label": "트렌드·정보",
+      "exposure": null
+    },
+    {
+      "title": "겨울 가습기 4L면 충분할까? 가열식·초음파식·기화식 비교",
+      "url": "https://blog.naver.com/ofle14/224510517324",
+      "published": "2026-12-10T00:00:13+09:00",
+      "date": "12.10",
+      "time": "00:00",
+      "day": "2026-12-10",
+      "category": "생활리빙",
+      "badge": "shop",
+      "badge_label": "리빙·가전 추천",
+      "exposure": null
+    },
     {
       "title": "2026 유성온천 크리스마스축제, 유림공원 일정·입장료·주차 팁",
       "url": "https://blog.naver.com/ofle14/224504861320",
@@ -184,40 +208,6 @@
         "label": "약함",
         "note": "색인 완료 · 30위 밖 · 조회 1",
         "checked_at": "2026-12-02T22:10:00+09:00"
-      }
-    },
-    {
-      "title": "서울 아파트 월세 150만원 시대? 10월 주택통계로 본 전세 감소와 월세 비중 70% 이유",
-      "url": "https://blog.naver.com/ofle14/224499343647",
-      "published": "2026-12-01T09:46:00+09:00",
-      "date": "12.01",
-      "time": "09:46",
-      "day": "2026-12-01",
-      "category": "생활리빙",
-      "badge": "news",
-      "badge_label": "트렌드·정보",
-      "exposure": {
-        "level": "weak",
-        "label": "약함",
-        "note": "색인 완료 · 30위 밖 · 조회 0 추정",
-        "checked_at": "2026-12-01T22:37:00+09:00"
-      }
-    },
-    {
-      "title": "원룸·사무실 겨울 가습기 추천, 3.5L 대용량 통세척 듀플렉스 DP-G50UH 가성비 정리",
-      "url": "https://blog.naver.com/ofle14/224498909378",
-      "published": "2026-11-30T23:00:55+09:00",
-      "date": "11.30",
-      "time": "23:00",
-      "day": "2026-11-30",
-      "category": "생활리빙",
-      "badge": "shop",
-      "badge_label": "리빙·가전 추천",
-      "exposure": {
-        "level": "weak",
-        "label": "약함",
-        "note": "색인 완료 · 30위 밖 · 조회 1",
-        "checked_at": "2026-12-01T22:37:00+09:00"
       }
     }
   ],
