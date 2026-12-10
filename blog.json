@@ -26,7 +26,12 @@
       "category": "일상스토리",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "strong",
+        "label": "강함",
+        "note": "블로그탭 13위 · 조회 미확인",
+        "checked_at": "2026-12-10T22:05:00+09:00"
+      }
     },
     {
       "title": "비브리즈 제주 말차수 84% 클래리파잉 토너는 맑은 워터 제형이라 닦토와 토너팩에 두루 어울려요.",
@@ -38,7 +43,12 @@
       "category": "생활리빙",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "very_strong",
+        "label": "아주 강함",
+        "note": "블로그탭 5위 · 조회 미확인",
+        "checked_at": "2026-12-10T22:05:00+09:00"
+      }
     },
     {
       "title": "비브리즈 제주 말차수 84% 클래리파잉 토너는 맑은 워터 제형이라 닦토와 토너팩에 두루 어울려요.",
@@ -50,7 +60,12 @@
       "category": "생활리빙",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "very_weak",
+        "label": "아주 약함",
+        "note": "검색 색인 미노출(중복) · 조회 미확인",
+        "checked_at": "2026-12-10T22:05:00+09:00"
+      }
     },
     {
       "title": "대법원장 탄핵소추안 발의, 41년 만에 다시…6가지 사유와 남은 절차",
@@ -62,7 +77,12 @@
       "category": "일상스토리",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "very_strong",
+        "label": "아주 강함",
+        "note": "블로그탭 4위 · 조회 미확인",
+        "checked_at": "2026-12-10T22:05:00+09:00"
+      }
     },
     {
       "title": "겨울 가습기 4L면 충분할까? 가열식·초음파식·기화식 비교",
@@ -74,7 +94,12 @@
       "category": "생활리빙",
       "badge": "shop",
       "badge_label": "리빙·가전 추천",
-      "exposure": null
+      "exposure": {
+        "level": "weak",
+        "label": "약함",
+        "note": "색인됨 · 30위 밖 · 조회 미확인",
+        "checked_at": "2026-12-10T22:05:00+09:00"
+      }
     },
     {
       "title": "2026 유성온천 크리스마스축제, 유림공원 일정·입장료·주차 팁",
@@ -90,7 +115,7 @@
         "level": "very_weak",
         "label": "아주 약함",
         "note": "검색 색인 미노출 · 조회 미확인",
-        "checked_at": "2026-12-07T22:04:00+09:00"
+        "checked_at": "2026-12-10T22:05:00+09:00"
       }
     },
     {
@@ -196,6 +221,6 @@
       }
     }
   ],
-  "exposure_checked_at": "2026-12-07T22:04:00+09:00",
+  "exposure_checked_at": "2026-12-10T22:05:00+09:00",
   "exposure_scale": "1~5위 아주 강함 · 6~15위 강함 · 16~30위 보통 · 30위 밖 약함 · 누락 아주 약함"
 }
