@@ -3,19 +3,55 @@
   "source": "https://rss.blog.naver.com/ofle14.xml",
   "blog_id": "ofle14",
   "blog_title": "생활가전수다방",
-  "generated_at": "2026-12-10T09:31:51+09:00",
-  "generated_at_display": "12.10 09:31",
+  "generated_at": "2026-12-10T12:31:23+09:00",
+  "generated_at_display": "12.10 12:31",
   "today": "2026-12-10",
-  "today_count": 2,
+  "today_count": 5,
   "total_in_feed": 50,
   "latest": {
-    "title": "대법원장 탄핵소추안 발의, 41년 만에 다시…6가지 사유와 남은 절차",
-    "url": "https://blog.naver.com/ofle14/224510592359",
+    "title": "합천군 기본소득 연 40만 원, 대상·지급일 어디까지 확정됐을까?",
+    "url": "https://blog.naver.com/ofle14/224510840907",
     "date": "12.10",
-    "time": "02:01",
-    "published": "2026-12-10T02:01:57+09:00"
+    "time": "10:11",
+    "published": "2026-12-10T10:11:51+09:00"
   },
   "posts": [
+    {
+      "title": "합천군 기본소득 연 40만 원, 대상·지급일 어디까지 확정됐을까?",
+      "url": "https://blog.naver.com/ofle14/224510840907",
+      "published": "2026-12-10T10:11:51+09:00",
+      "date": "12.10",
+      "time": "10:11",
+      "day": "2026-12-10",
+      "category": "일상스토리",
+      "badge": "news",
+      "badge_label": "트렌드·정보",
+      "exposure": null
+    },
+    {
+      "title": "비브리즈 제주 말차수 84% 클래리파잉 토너는 맑은 워터 제형이라 닦토와 토너팩에 두루 어울려요.",
+      "url": "https://blog.naver.com/ofle14/224498831458",
+      "published": "2026-12-10T10:00:00+09:00",
+      "date": "12.10",
+      "time": "10:00",
+      "day": "2026-12-10",
+      "category": "생활리빙",
+      "badge": "news",
+      "badge_label": "트렌드·정보",
+      "exposure": null
+    },
+    {
+      "title": "비브리즈 제주 말차수 84% 클래리파잉 토너는 맑은 워터 제형이라 닦토와 토너팩에 두루 어울려요.",
+      "url": "https://blog.naver.com/ofle14/224498835063",
+      "published": "2026-12-10T10:00:00+09:00",
+      "date": "12.10",
+      "time": "10:00",
+      "day": "2026-12-10",
+      "category": "생활리빙",
+      "badge": "news",
+      "badge_label": "트렌드·정보",
+      "exposure": null
+    },
     {
       "title": "대법원장 탄핵소추안 발의, 41년 만에 다시…6가지 사유와 남은 절차",
       "url": "https://blog.naver.com/ofle14/224510592359",
@@ -157,57 +193,6 @@
         "label": "아주 약함",
         "note": "검색 색인 미노출 · 조회 미확인",
         "checked_at": "2026-12-04T22:08:00+09:00"
-      }
-    },
-    {
-      "title": "유진투자증권 다올투자증권 3002억 인수 합병, 자기자본 2조 증권사 도약과 남은 과제",
-      "url": "https://blog.naver.com/ofle14/224500317172",
-      "published": "2026-12-01T21:56:50+09:00",
-      "date": "12.01",
-      "time": "21:56",
-      "day": "2026-12-01",
-      "category": "생활리빙",
-      "badge": "news",
-      "badge_label": "트렌드·정보",
-      "exposure": {
-        "level": "weak",
-        "label": "약함",
-        "note": "색인 완료 · 30위 밖 · 누적 조회 6",
-        "checked_at": "2026-12-02T22:10:00+09:00"
-      }
-    },
-    {
-      "title": "사무실 책상 밑·캠핑 미니 온풍기 추천, 한일 PTC 히터 26년 신제품 소비전력·안전장치 정리",
-      "url": "https://blog.naver.com/ofle14/224500078987",
-      "published": "2026-12-01T18:34:05+09:00",
-      "date": "12.01",
-      "time": "18:34",
-      "day": "2026-12-01",
-      "category": "생활리빙",
-      "badge": "shop",
-      "badge_label": "리빙·가전 추천",
-      "exposure": {
-        "level": "weak",
-        "label": "약함",
-        "note": "색인 완료 · 30위 밖 · 조회 1",
-        "checked_at": "2026-12-02T22:10:00+09:00"
-      }
-    },
-    {
-      "title": "주가 누르기 방지법 뜻과 적용 대상, PBR 0.8 미만 상장사 1439곳 상속세 변화 정리",
-      "url": "https://blog.naver.com/ofle14/224499825287",
-      "published": "2026-12-01T15:33:34+09:00",
-      "date": "12.01",
-      "time": "15:33",
-      "day": "2026-12-01",
-      "category": "생활리빙",
-      "badge": "news",
-      "badge_label": "트렌드·정보",
-      "exposure": {
-        "level": "weak",
-        "label": "약함",
-        "note": "색인 완료 · 30위 밖 · 조회 1",
-        "checked_at": "2026-12-02T22:10:00+09:00"
       }
     }
   ],
