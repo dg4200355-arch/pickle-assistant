@@ -27,10 +27,10 @@
       "badge": "news",
       "badge_label": "트렌드·정보",
       "exposure": {
-        "level": "very_strong",
-        "label": "아주 강함",
-        "note": "블로그탭 3위 · 조회 미확인",
-        "checked_at": "2026-12-13T22:06:00+09:00"
+        "level": "weak",
+        "label": "약함",
+        "note": "블로그탭 30위 밖 · 조회 미확인",
+        "checked_at": "2026-12-14T22:07:00+09:00"
       }
     },
     {
@@ -47,7 +47,7 @@
         "level": "very_strong",
         "label": "아주 강함",
         "note": "블로그탭 2위 · 조회 미확인",
-        "checked_at": "2026-12-13T22:06:00+09:00"
+        "checked_at": "2026-12-14T22:07:00+09:00"
       }
     },
     {
@@ -81,7 +81,7 @@
         "level": "very_strong",
         "label": "아주 강함",
         "note": "블로그탭 2위 · 조회 미확인",
-        "checked_at": "2026-12-13T22:06:00+09:00"
+        "checked_at": "2026-12-14T22:07:00+09:00"
       }
     },
     {
@@ -95,10 +95,10 @@
       "badge": "shop",
       "badge_label": "리빙·가전 추천",
       "exposure": {
-        "level": "very_strong",
-        "label": "아주 강함",
-        "note": "블로그탭 2위 · 조회 미확인",
-        "checked_at": "2026-12-13T22:06:00+09:00"
+        "level": "weak",
+        "label": "약함",
+        "note": "블로그탭 30위 밖 · 조회 미확인",
+        "checked_at": "2026-12-14T22:07:00+09:00"
       }
     },
     {
@@ -221,6 +221,6 @@
       }
     }
   ],
-  "exposure_checked_at": "2026-12-13T22:06:00+09:00",
+  "exposure_checked_at": "2026-12-14T22:07:00+09:00",
   "exposure_scale": "1~5위 아주 강함 · 6~15위 강함 · 16~30위 보통 · 30위 밖 약함 · 누락 아주 약함"
 }
