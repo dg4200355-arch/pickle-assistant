@@ -3,19 +3,31 @@
   "source": "https://rss.blog.naver.com/ofle14.xml",
   "blog_id": "ofle14",
   "blog_title": "생활가전수다방",
-  "generated_at": "2026-12-15T09:31:22+09:00",
-  "generated_at_display": "12.15 09:31",
+  "generated_at": "2026-12-15T15:31:11+09:00",
+  "generated_at_display": "12.15 15:31",
   "today": "2026-12-15",
-  "today_count": 0,
+  "today_count": 1,
   "total_in_feed": 50,
   "latest": {
-    "title": "합천군 기본소득 연 40만 원, 대상·지급일 어디까지 확정됐을까?",
-    "url": "https://blog.naver.com/ofle14/224510840907",
-    "date": "12.10",
-    "time": "10:11",
-    "published": "2026-12-10T10:11:51+09:00"
+    "title": "경량패딩 세탁기 돌려도 될까? 빨기 전 라벨 3가지",
+    "url": "https://blog.naver.com/ofle14/224517038918",
+    "date": "12.15",
+    "time": "14:30",
+    "published": "2026-12-15T14:30:23+09:00"
   },
   "posts": [
+    {
+      "title": "경량패딩 세탁기 돌려도 될까? 빨기 전 라벨 3가지",
+      "url": "https://blog.naver.com/ofle14/224517038918",
+      "published": "2026-12-15T14:30:23+09:00",
+      "date": "12.15",
+      "time": "14:30",
+      "day": "2026-12-15",
+      "category": "일상스토리",
+      "badge": "news",
+      "badge_label": "트렌드·정보",
+      "exposure": null
+    },
     {
       "title": "합천군 기본소득 연 40만 원, 대상·지급일 어디까지 확정됐을까?",
       "url": "https://blog.naver.com/ofle14/224510840907",
@@ -201,23 +213,6 @@
         "label": "아주 약함",
         "note": "검색 색인 미노출 · 조회 미확인",
         "checked_at": "2026-12-07T22:04:00+09:00"
-      }
-    },
-    {
-      "title": "용인 반도체 국가산단 1호 팹 내년 초 착공, 2029년 10월 양산 가능할까",
-      "url": "https://blog.naver.com/ofle14/224500807062",
-      "published": "2026-12-02T09:25:38+09:00",
-      "date": "12.02",
-      "time": "09:25",
-      "day": "2026-12-02",
-      "category": "생활리빙",
-      "badge": "news",
-      "badge_label": "트렌드·정보",
-      "exposure": {
-        "level": "very_weak",
-        "label": "아주 약함",
-        "note": "검색 색인 미노출 · 조회 미확인",
-        "checked_at": "2026-12-04T22:08:00+09:00"
       }
     }
   ],
