@@ -26,7 +26,12 @@
       "category": "일상스토리",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "weak",
+        "label": "약함",
+        "note": "색인 완료 · 블로그탭 30위 밖 · 조회 미확인",
+        "checked_at": "2026-12-15T22:07:00+09:00"
+      }
     },
     {
       "title": "합천군 기본소득 연 40만 원, 대상·지급일 어디까지 확정됐을까?",
@@ -42,7 +47,7 @@
         "level": "weak",
         "label": "약함",
         "note": "블로그탭 30위 밖 · 조회 미확인",
-        "checked_at": "2026-12-14T22:07:00+09:00"
+        "checked_at": "2026-12-15T22:07:00+09:00"
       }
     },
     {
@@ -56,10 +61,10 @@
       "badge": "news",
       "badge_label": "트렌드·정보",
       "exposure": {
-        "level": "very_strong",
-        "label": "아주 강함",
-        "note": "블로그탭 2위 · 조회 미확인",
-        "checked_at": "2026-12-14T22:07:00+09:00"
+        "level": "normal",
+        "label": "보통",
+        "note": "블로그탭 16위 · 조회 미확인",
+        "checked_at": "2026-12-15T22:07:00+09:00"
       }
     },
     {
@@ -90,10 +95,10 @@
       "badge": "news",
       "badge_label": "트렌드·정보",
       "exposure": {
-        "level": "very_strong",
-        "label": "아주 강함",
-        "note": "블로그탭 2위 · 조회 미확인",
-        "checked_at": "2026-12-14T22:07:00+09:00"
+        "level": "weak",
+        "label": "약함",
+        "note": "블로그탭 30위 밖 · 조회 미확인",
+        "checked_at": "2026-12-15T22:07:00+09:00"
       }
     },
     {
@@ -110,7 +115,7 @@
         "level": "weak",
         "label": "약함",
         "note": "블로그탭 30위 밖 · 조회 미확인",
-        "checked_at": "2026-12-14T22:07:00+09:00"
+        "checked_at": "2026-12-15T22:07:00+09:00"
       }
     },
     {
@@ -216,6 +221,6 @@
       }
     }
   ],
-  "exposure_checked_at": "2026-12-14T22:07:00+09:00",
+  "exposure_checked_at": "2026-12-15T22:07:00+09:00",
   "exposure_scale": "1~5위 아주 강함 · 6~15위 강함 · 16~30위 보통 · 30위 밖 약함 · 누락 아주 약함"
 }
