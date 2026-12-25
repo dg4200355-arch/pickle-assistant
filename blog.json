@@ -3,19 +3,43 @@
   "source": "https://rss.blog.naver.com/ofle14.xml",
   "blog_id": "ofle14",
   "blog_title": "생활가전수다방",
-  "generated_at": "2026-12-24T09:35:31+09:00",
-  "generated_at_display": "12.24 09:35",
-  "today": "2026-12-24",
-  "today_count": 0,
+  "generated_at": "2026-12-25T09:41:09+09:00",
+  "generated_at_display": "12.25 09:41",
+  "today": "2026-12-25",
+  "today_count": 2,
   "total_in_feed": 50,
   "latest": {
-    "title": "2027 농식품바우처 12월 21일 신청, 대상·지원금 비교 체크리스트 3가지",
-    "url": "https://blog.naver.com/ofle14/224520746622",
-    "date": "12.17",
-    "time": "21:15",
-    "published": "2026-12-17T21:15:50+09:00"
+    "title": "엄공 하이라이트 전기히터 살펴보기: 네이버 쇼핑 인기 가전 상품 정보",
+    "url": "https://blog.naver.com/ofle14/224529925697",
+    "date": "12.25",
+    "time": "00:15",
+    "published": "2026-12-25T00:15:52+09:00"
   },
   "posts": [
+    {
+      "title": "엄공 하이라이트 전기히터 살펴보기: 네이버 쇼핑 인기 가전 상품 정보",
+      "url": "https://blog.naver.com/ofle14/224529925697",
+      "published": "2026-12-25T00:15:52+09:00",
+      "date": "12.25",
+      "time": "00:15",
+      "day": "2026-12-25",
+      "category": "생활리빙",
+      "badge": "news",
+      "badge_label": "트렌드·정보",
+      "exposure": null
+    },
+    {
+      "title": "부산에서 양산까지 더 가까워진다! 양산도시철도 개통 소식과 알아둘 점",
+      "url": "https://blog.naver.com/ofle14/224529918257",
+      "published": "2026-12-25T00:06:25+09:00",
+      "date": "12.25",
+      "time": "00:06",
+      "day": "2026-12-25",
+      "category": "생활리빙",
+      "badge": "news",
+      "badge_label": "트렌드·정보",
+      "exposure": null
+    },
     {
       "title": "2027 농식품바우처 12월 21일 신청, 대상·지원금 비교 체크리스트 3가지",
       "url": "https://blog.naver.com/ofle14/224520746622",
@@ -176,40 +200,6 @@
       "date": "12.03",
       "time": "11:50",
       "day": "2026-12-03",
-      "category": "생활리빙",
-      "badge": "news",
-      "badge_label": "트렌드·정보",
-      "exposure": {
-        "level": "very_weak",
-        "label": "아주 약함",
-        "note": "검색 색인 미노출 · 조회 미확인",
-        "checked_at": "2026-12-07T22:04:00+09:00"
-      }
-    },
-    {
-      "title": "1인용 소형 김치냉장고 추천, 삼성 김치플러스 뚜껑형 126L RP13 크기·전기세·단점 정리",
-      "url": "https://blog.naver.com/ofle14/224501858841",
-      "published": "2026-12-02T22:54:32+09:00",
-      "date": "12.02",
-      "time": "22:54",
-      "day": "2026-12-02",
-      "category": "생활리빙",
-      "badge": "shop",
-      "badge_label": "리빙·가전 추천",
-      "exposure": {
-        "level": "very_weak",
-        "label": "아주 약함",
-        "note": "검색 색인 미노출 · 조회 미확인",
-        "checked_at": "2026-12-07T22:04:00+09:00"
-      }
-    },
-    {
-      "title": "반차 4시간 근무 휴게시간 면제, 12월 10일 근로기준법 시행과 신청 방법 정리",
-      "url": "https://blog.naver.com/ofle14/224501394696",
-      "published": "2026-12-02T16:17:17+09:00",
-      "date": "12.02",
-      "time": "16:17",
-      "day": "2026-12-02",
       "category": "생활리빙",
       "badge": "news",
       "badge_label": "트렌드·정보",
