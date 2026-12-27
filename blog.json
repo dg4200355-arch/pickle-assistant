@@ -26,7 +26,12 @@
       "category": "생활리빙",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "very_weak",
+        "label": "아주 약함",
+        "note": "당일 발행(19:35) · 따옴표 검색 미노출(색인 반영 전) · 키워드 30위 밖 · 조회 미확인",
+        "checked_at": "2026-12-27T22:10:00+09:00"
+      }
     },
     {
       "title": "겨울 울 코트 관리법｜눈비 맞은 코트 말리기와 스타일러 사용 전 5가지",
@@ -38,7 +43,12 @@
       "category": "생활리빙",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "weak",
+        "label": "약함",
+        "note": "당일 발행 · 키워드 30위 밖 · 색인/조회 미확인",
+        "checked_at": "2026-12-27T22:10:00+09:00"
+      }
     },
     {
       "title": "가습기 물 매일 갈아도 냄새가 난다면? 겨울철 물때·세척 관리 5단계",
@@ -50,7 +60,12 @@
       "category": "생활리빙",
       "badge": "shop",
       "badge_label": "리빙·가전 추천",
-      "exposure": null
+      "exposure": {
+        "level": "weak",
+        "label": "약함",
+        "note": "당일 발행 · 키워드 30위 밖 · 색인/조회 미확인",
+        "checked_at": "2026-12-27T22:10:00+09:00"
+      }
     },
     {
       "title": "자동차 앞유리 성에 제거 방법｜눈 오는 날 와이퍼 켜기 전 확인할 5가지",
@@ -62,7 +77,12 @@
       "category": "생활리빙",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "weak",
+        "label": "약함",
+        "note": "당일 발행 · 키워드 30위 밖 · 색인/조회 미확인",
+        "checked_at": "2026-12-27T22:10:00+09:00"
+      }
     },
     {
       "title": "연말 냉장고 정리법｜채소·남은 음식 보관 온도와 15분 정리 5단계",
@@ -74,7 +94,12 @@
       "category": "생활리빙",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "weak",
+        "label": "약함",
+        "note": "당일 발행 · 키워드 30위 밖 · 색인/조회 미확인",
+        "checked_at": "2026-12-27T22:10:00+09:00"
+      }
     },
     {
       "title": "미세먼지 나쁨 날 환기해도 될까? 겨울철 공기청정기 필터 점검법 5가지",
@@ -86,7 +111,12 @@
       "category": "생활리빙",
       "badge": "shop",
       "badge_label": "리빙·가전 추천",
-      "exposure": null
+      "exposure": {
+        "level": "weak",
+        "label": "약함",
+        "note": "당일 발행 · 키워드 30위 밖 · 색인/조회 미확인",
+        "checked_at": "2026-12-27T22:10:00+09:00"
+      }
     },
     {
       "title": "아침에 창문에 물방울이 맺힌다면? 겨울 결로 온습도계 위치와 고르는 법",
@@ -98,7 +128,12 @@
       "category": "생활리빙",
       "badge": "news",
       "badge_label": "트렌드·정보",
-      "exposure": null
+      "exposure": {
+        "level": "very_weak",
+        "label": "아주 약함",
+        "note": "당일 발행(18:25) · 따옴표 검색 미노출(색인 반영 전) · 키워드 30위 밖 · 조회 미확인",
+        "checked_at": "2026-12-27T22:10:00+09:00"
+      }
     },
     {
       "title": "크리스마스 한파 대비｜난방비 절약부터 수도계량기·세탁기 동파 예방까지 6가지",
@@ -186,6 +221,6 @@
       }
     }
   ],
-  "exposure_checked_at": "2026-12-26T22:06:00+09:00",
+  "exposure_checked_at": "2026-12-27T22:10:00+09:00",
   "exposure_scale": "1~5위 아주 강함 · 6~15위 강함 · 16~30위 보통 · 30위 밖 약함 · 누락 아주 약함"
 }
