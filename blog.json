@@ -3,19 +3,31 @@
   "source": "https://rss.blog.naver.com/ofle14.xml",
   "blog_id": "ofle14",
   "blog_title": "생활가전수다방",
-  "generated_at": "2026-12-27T09:39:15+09:00",
-  "generated_at_display": "12.27 09:39",
+  "generated_at": "2026-12-27T18:54:12+09:00",
+  "generated_at_display": "12.27 18:54",
   "today": "2026-12-27",
-  "today_count": 0,
+  "today_count": 1,
   "total_in_feed": 50,
   "latest": {
-    "title": "크리스마스 한파 대비｜난방비 절약부터 수도계량기·세탁기 동파 예방까지 6가지",
-    "url": "https://blog.naver.com/ofle14/224530981416",
-    "date": "12.26",
-    "time": "01:26",
-    "published": "2026-12-26T01:26:55+09:00"
+    "title": "아침에 창문에 물방울이 맺힌다면? 겨울 결로 온습도계 위치와 고르는 법",
+    "url": "https://blog.naver.com/ofle14/224532752343",
+    "date": "12.27",
+    "time": "18:25",
+    "published": "2026-12-27T18:25:41+09:00"
   },
   "posts": [
+    {
+      "title": "아침에 창문에 물방울이 맺힌다면? 겨울 결로 온습도계 위치와 고르는 법",
+      "url": "https://blog.naver.com/ofle14/224532752343",
+      "published": "2026-12-27T18:25:41+09:00",
+      "date": "12.27",
+      "time": "18:25",
+      "day": "2026-12-27",
+      "category": "생활리빙",
+      "badge": "news",
+      "badge_label": "트렌드·정보",
+      "exposure": null
+    },
     {
       "title": "크리스마스 한파 대비｜난방비 절약부터 수도계량기·세탁기 동파 예방까지 6가지",
       "url": "https://blog.naver.com/ofle14/224530981416",
@@ -201,23 +213,6 @@
         "label": "약함",
         "note": "블로그탭 30위 밖 · 조회 미확인",
         "checked_at": "2026-12-16T22:07:00+09:00"
-      }
-    },
-    {
-      "title": "2026 유성온천 크리스마스축제, 유림공원 일정·입장료·주차 팁",
-      "url": "https://blog.naver.com/ofle14/224504861320",
-      "published": "2026-12-05T10:34:23+09:00",
-      "date": "12.05",
-      "time": "10:34",
-      "day": "2026-12-05",
-      "category": "일상스토리",
-      "badge": "news",
-      "badge_label": "트렌드·정보",
-      "exposure": {
-        "level": "very_weak",
-        "label": "아주 약함",
-        "note": "검색 색인 미노출 · 조회 미확인",
-        "checked_at": "2026-12-10T22:05:00+09:00"
       }
     }
   ],
